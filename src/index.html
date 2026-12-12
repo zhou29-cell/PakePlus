@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN" data-trae-theme="light"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>底部启动选股系统 · V3.20</title>
@@ -111,7 +109,1179 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover{opacity:1}
   th:nth-child(4),td:nth-child(4),th:nth-child(6),td:nth-child(6){display:none}
 }
 </style>
-</head>
+<style data-trae-edit-ui="true" id="trae-previewer-tools-styles">:root {
+  --trae-layer-image-download: 89990;
+  --trae-layer-browser-inspect-overlay: 90000;
+  --trae-layer-browser-inspect-highlight: 90010;
+  --trae-layer-browser-inspect-action: 90020;
+  --trae-layer-text-selection-action: 90030;
+  --trae-layer-edit-tooltip: 100095;
+}
+:root,
+[data-trae-theme='dark'] {
+  --trae-bg-base-default: #171717;
+  --trae-bg-menu: #222427;
+  --trae-bg-overlay-l1: rgba(255, 255, 255, 0.04);
+  --trae-bg-overlay-l2: rgba(255, 255, 255, 0.08);
+  --trae-bg-overlay-l3: rgba(255, 255, 255, 0.12);
+  --trae-bg-overlay-l4: rgba(255, 255, 255, 0.16);
+  --trae-bg-invert: #f5f9fe;
+  --trae-bg-invert-hover: #e8ecf0;
+  --trae-bg-invert-active: #dce0e4;
+  --trae-bg-invert-disabled: rgba(224, 226, 242, 0.12);
+  --bg-bg-brand-disabled: rgba(75, 63, 227, 0.35);
+  --bg-bg-brand-popup: rgba(106, 111, 255, 0.15);
+  --trae-border-l1: #e0e2f217;
+  --trae-border-l2: rgba(255, 255, 255, 0.12);
+  --trae-border-l3: rgba(255, 255, 255, 0.08);
+  --trae-border-neutral-l3: rgba(229, 229, 229, 0.20);
+  --trae-border-brand: #6a6fff;
+  --trae-text-default: #f5f9fe;
+  --trae-text-default-hover: #f5f9fe;
+  --trae-text-default-active: #f5f9fe;
+  --trae-text-secondary: rgba(245, 249, 254, 0.5);
+  --trae-text-tertiary: rgba(245, 249, 254, 0.4);
+  --trae-text-disabled: #666b75;
+  --trae-text-onaccent: #222427;
+  --trae-icon-default: #f5f9fe;
+  --trae-icon-secondary: rgba(245, 249, 254, 0.5);
+  --trae-icon-brand: #6a6fff;
+  --icon-icon-brand: var(--trae-icon-brand);
+  --trae-icon-onaccent: #222427;
+  --trae-status-success: #22c55e;
+  --trae-status-primary: #3b82f6;
+  --trae-status-primary-default: #387bff;
+  --trae-status-primary-surface-l1: rgba(53, 121, 255, 0.18);
+  --trae-status-success-default: #33c192;
+  --trae-status-success-surface-l1: rgba(0, 165, 110, 0.18);
+  --trae-status-error-default: #f65a5a;
+  --trae-status-error-surface-l1: rgba(246, 70, 70, 0.18);
+  --trae-annotation-marker-bg: #4b3fe3;
+  --trae-annotation-marker-text: #ffffff;
+  --trae-annotation-region-border: var(--trae-status-primary-default);
+  --trae-region-outside-mask-bg: rgba(0, 0, 0, 0.32);
+  --trae-panel-shadow: 0px 6px 24px -1px rgba(0, 0, 0, 0.16);
+  --trae-floating-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
+  --trae-shadow-elevation-50: 0 1px 2px -1px rgba(0, 0, 0, 0.45);
+  --text-text-default: var(--trae-text-default);
+  --text-text-onaccent: var(--trae-text-onaccent);
+  --bg-bg-menu: var(--trae-bg-menu);
+  --bg-bg-white: var(--trae-bg-menu);
+  --bg-bg-invert: var(--trae-bg-invert);
+  --bg-bg-invert-disabled: var(--trae-bg-invert-disabled);
+  --bg-bg-overlay-l1: var(--trae-bg-overlay-l1);
+  --bg-bg-overlay-l2: var(--trae-bg-overlay-l2);
+  --bg-bg-overlay-l3: var(--trae-bg-overlay-l3);
+  --border-border-neutral-l1: var(--trae-border-l1);
+  --border-border-brand: var(--trae-border-brand);
+  --border-border-brand-half: rgba(106, 111, 255, 0.4);
+  --status-error-default: var(--trae-status-error-default);
+  --status-error-surface-l1: var(--trae-status-error-surface-l1);
+  --radius-radius-md-12: 12px;
+  --spacers-spacer-0: 0;
+  --spacers-spacer-6: 6px;
+}
+
+[data-trae-theme='light'] {
+  --trae-bg-base-default: #fafafa;
+  --trae-bg-menu: #ffffff;
+  --trae-bg-overlay-l1: rgba(0, 0, 0, 0.04);
+  --trae-bg-overlay-l2: rgba(0, 0, 0, 0.06);
+  --trae-bg-overlay-l3: rgba(0, 0, 0, 0.08);
+  --trae-bg-overlay-l4: rgba(0, 0, 0, 0.12);
+  --trae-bg-invert: #1f2328;
+  --trae-bg-invert-hover: #32383f;
+  --trae-bg-invert-active: #444d56;
+  --trae-bg-invert-disabled: rgba(115, 115, 115, 0.20);
+  --bg-bg-brand-disabled: rgba(75, 63, 227, 0.22);
+  --bg-bg-brand-popup: rgba(170, 183, 255, 0.36);
+  --trae-border-l1: rgba(0, 0, 0, 0.1);
+  --trae-border-l2: rgba(0, 0, 0, 0.12);
+  --trae-border-l3: rgba(0, 0, 0, 0.08);
+  --trae-border-neutral-l3: rgba(115, 115, 115, 0.36);
+  --trae-border-brand: #4b3fe3;
+  --trae-text-default: #1f2328;
+  --trae-text-default-hover: #111214;
+  --trae-text-default-active: #111214;
+  --trae-text-secondary: rgba(31, 35, 40, 0.5);
+  --trae-text-tertiary: rgba(31, 35, 40, 0.4);
+  --trae-text-disabled: #a1a1a1;
+  --trae-text-onaccent: #ffffff;
+  --trae-icon-default: #1f2328;
+  --trae-icon-secondary: rgba(31, 35, 40, 0.5);
+  --trae-icon-brand: #4b3fe3;
+  --icon-icon-brand: var(--trae-icon-brand);
+  --trae-icon-onaccent: #ffffff;
+  --trae-status-success: #22c55e;
+  --trae-status-primary: #3b82f6;
+  --trae-status-primary-default: #2f74ff;
+  --trae-status-primary-surface-l1: rgba(47, 116, 255, 0.12);
+  --trae-status-success-default: #15a877;
+  --trae-status-success-surface-l1: rgba(64, 176, 139, 0.12);
+  --trae-status-error-default: #e8463a;
+  --trae-status-error-surface-l1: rgba(232, 70, 58, 0.12);
+  --trae-annotation-marker-bg: #4b3fe3;
+  --trae-annotation-marker-text: #ffffff;
+  --trae-annotation-region-border: var(--trae-status-primary-default);
+  --trae-region-outside-mask-bg: rgba(0, 0, 0, 0.18);
+  --trae-panel-shadow: 0px 6px 24px -1px rgba(24, 24, 24, 0.06);
+  --trae-floating-shadow: 0px 2px 8px 0px rgba(24, 24, 24, 0.2);
+  --trae-shadow-elevation-50: 0 1px 2px -1px rgba(24, 24, 24, 0.08);
+  --text-text-default: var(--trae-text-default);
+  --text-text-onaccent: var(--trae-text-onaccent);
+  --bg-bg-menu: var(--trae-bg-menu);
+  --bg-bg-white: var(--trae-bg-menu);
+  --bg-bg-invert: var(--trae-bg-invert);
+  --bg-bg-invert-disabled: var(--trae-bg-invert-disabled);
+  --bg-bg-overlay-l1: var(--trae-bg-overlay-l1);
+  --bg-bg-overlay-l2: var(--trae-bg-overlay-l2);
+  --bg-bg-overlay-l3: var(--trae-bg-overlay-l3);
+  --border-border-neutral-l1: var(--trae-border-l1);
+  --border-border-brand: var(--trae-border-brand);
+  --border-border-brand-half: rgba(75, 63, 227, 0.4);
+  --status-error-default: var(--trae-status-error-default);
+  --status-error-surface-l1: var(--trae-status-error-surface-l1);
+  --radius-radius-md-12: 12px;
+  --spacers-spacer-0: 0;
+  --spacers-spacer-6: 6px;
+}
+
+@keyframes trae-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes trae-edit-bar-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes trae-edit-bar-leave {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@keyframes trae-edit-panel-leave {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+.trae-edit-mode-active:not(.trae-edit-mode-dragging) body *:not([data-trae-edit-ui]):not([data-trae-edit-ui] *) {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+
+.trae-edit-mode-reorder-hit-test [data-trae-edit-ui]:not(.trae-edit-pointer-shield):not(.trae-edit-panel),
+.trae-edit-mode-reorder-hit-test [data-trae-edit-ui]:not(.trae-edit-pointer-shield):not(.trae-edit-panel) * {
+  pointer-events: none !important;
+}
+
+.trae-browser-inspect-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--trae-layer-browser-inspect-overlay);
+  pointer-events: auto;
+  background: transparent;
+}
+
+.trae-browser-inspect-highlight-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--trae-layer-browser-inspect-highlight);
+  display: none;
+}
+
+.trae-browser-inspect-highlight-tag {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  height: 18px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  background-color: var(--trae-status-success-default);
+  color: var(--trae-text-onaccent);
+  font-size: 12px;
+  font-weight: 400;
+  display: none;
+  align-items: center;
+  z-index: var(--trae-layer-browser-inspect-action);
+}
+
+.trae-browser-inspect-highlight-box-show {
+  display: flex;
+}
+
+.trae-browser-inspect-highlight-tag.trae-browser-inspect-highlight-box-show {
+  display: none;
+}
+
+.trae-browser-inspect-select-button.trae-browser-inspect-highlight-box-show {
+  display: block !important;
+}
+
+.trae-browser-inspect-select-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  z-index: var(--trae-layer-browser-inspect-action);
+}
+
+.trae-browser-inspect-select-highlight-box {
+  background: transparent !important;
+}
+
+.trae-browser-inspect-select-highlight-box .trae-browser-inspect-highlight-tag {
+  background-color: var(--trae-status-success-default);
+}
+
+.trae-add-to-chat-card,
+.trae-add-to-chat-card *,
+.trae-add-to-chat-card *::before,
+.trae-add-to-chat-card *::after {
+  box-sizing: border-box !important;
+}
+
+.trae-add-to-chat-card {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block;
+  overflow: hidden !important;
+  background: var(--trae-bg-menu) !important;
+  border: 1px solid var(--trae-border-l1) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--trae-floating-shadow) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  transition:
+    width 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.trae-add-to-chat-content {
+  position: relative;
+  width: max-content !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.trae-fade-exit {
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+.trae-fade-enter {
+  opacity: 1;
+  transition: opacity 0.2s ease-in;
+}
+
+.trae-buttons-view {
+  display: flex !important;
+  align-items: center;
+  width: max-content !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  gap: 6px !important;
+  padding: 4px !important;
+  background: transparent !important;
+}
+
+.trae-add-to-chat-card button {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  font: inherit !important;
+  letter-spacing: 0 !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.trae-add-to-chat-card .trae-action-button {
+  display: inline-flex !important;
+  align-items: center;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  gap: 4px !important;
+  padding: 4px 8px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.trae-add-to-chat-card .trae-action-button:hover {
+  background: var(--trae-bg-overlay-l2) !important;
+}
+
+.trae-add-to-chat-card .trae-action-button:active {
+  background: var(--trae-bg-overlay-l3) !important;
+}
+
+.trae-add-to-chat-card .trae-action-button:focus-visible {
+  outline: 2px solid var(--trae-status-primary);
+  outline-offset: 1px;
+}
+
+.trae-action-button-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--trae-icon-default);
+  flex-shrink: 0;
+}
+
+.trae-action-button-icon > svg {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.trae-action-button-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--trae-text-default);
+  white-space: nowrap;
+}
+
+.trae-edit-toolbar-button-active {
+  background: var(--bg-bg-brand-disabled, rgba(75, 63, 227, 0.22)) !important;
+  color: var(--icon-icon-brand, #4b3fe3) !important;
+  font-weight: bold !important;
+}
+
+.trae-edit-toolbar-button-active:hover {
+  background: var(--bg-bg-brand-popup, rgba(170, 183, 255, 0.36)) !important;
+}
+
+.trae-edit-toolbar button[data-action='alignment-dropdown']:hover,
+.trae-edit-toolbar button[data-action='text-align-dropdown']:hover,
+.trae-edit-toolbar button[data-action='font-decrease']:hover,
+.trae-edit-toolbar button[data-action='font-increase']:hover,
+.trae-edit-toolbar button[data-action^='align-']:hover {
+  border-radius: 8px;
+  background: var(--bg-bg-overlay-l1, rgba(115, 115, 115, 0.08)) !important;
+}
+
+.trae-edit-toolbar button[data-action='alignment-dropdown']:active,
+.trae-edit-toolbar button[data-action='text-align-dropdown']:active,
+.trae-edit-toolbar button[data-action='font-decrease']:active,
+.trae-edit-toolbar button[data-action='font-increase']:active,
+.trae-edit-toolbar button[data-action^='align-']:active {
+  border-radius: 8px;
+  background: var(--bg-bg-overlay-l2, rgba(115, 115, 115, 0.12)) !important;
+}
+
+.trae-comment-input {
+  background: transparent;
+  color: var(--trae-text-default);
+  caret-color: var(--trae-text-default);
+}
+
+.trae-comment-input::placeholder {
+  color: var(--trae-text-tertiary);
+}
+
+.trae-edit-panel,
+.trae-edit-panel *,
+.trae-edit-panel *::before,
+.trae-edit-panel *::after {
+  box-sizing: border-box !important;
+}
+
+.trae-edit-panel {
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--trae-bg-menu) !important;
+  border: 1px solid var(--trae-border-l1) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--trae-panel-shadow) !important;
+}
+
+.trae-point-edit-bar {
+  width: max-content !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  gap: 6px !important;
+  background: var(--trae-bg-menu) !important;
+}
+
+.trae-point-edit-actions {
+  width: max-content !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.trae-edit-panel button {
+  margin: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+.trae-point-edit-bar button {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  font: inherit !important;
+  letter-spacing: 0 !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.trae-point-edit-bar button:not(.trae-edit-toolbar-button-active) {
+  background: transparent !important;
+  color: var(--trae-icon-default) !important;
+}
+
+.trae-point-edit-bar button:not(.trae-edit-toolbar-button-active):hover {
+  background: var(--trae-bg-overlay-l1) !important;
+}
+
+.trae-point-edit-bar button[data-action='font-decrease'],
+.trae-point-edit-bar button[data-action='font-increase'],
+.trae-point-edit-bar button[data-action='bold'],
+.trae-point-edit-bar .trae-btn-replace-image,
+.trae-point-edit-bar .trae-btn-regenerate-image,
+.trae-point-edit-bar .trae-btn-delete-element {
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  padding: 0 !important;
+}
+
+.trae-point-edit-bar button[data-action='alignment-dropdown'],
+.trae-point-edit-bar button[data-action='text-align-dropdown'] {
+  padding: 0 6px 0 8px !important;
+}
+
+.trae-point-edit-bar .trae-btn-ai-edit {
+  padding: 0 6px !important;
+}
+
+.trae-font-size-display {
+  width: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.trae-edit-panel svg[width='16'] {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.trae-edit-panel svg[width='12'] {
+  width: 12px !important;
+  height: 12px !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.trae-point-edit-bar,
+.trae-point-comment-input-bar,
+.trae-comment-only-panel {
+  transform-origin: top center;
+  will-change: opacity, transform;
+}
+
+.trae-edit-panel:not(.trae-edit-panel-leave) {
+  pointer-events: auto !important;
+}
+
+.trae-edit-bar-enter {
+  animation: trae-edit-bar-enter var(--transition-normal, 0.18s cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+.trae-edit-bar-leave {
+  pointer-events: none;
+  animation: trae-edit-bar-leave var(--transition-fast, 0.14s ease) both;
+}
+
+.trae-edit-panel-leave {
+  pointer-events: none;
+  animation: trae-edit-panel-leave var(--transition-fast, 0.14s ease) both;
+}
+
+.trae-edit-panel [data-trae-tooltip] {
+  position: relative;
+}
+
+.trae-edit-panel [data-trae-tooltip]::after {
+  content: attr(data-trae-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: var(--trae-layer-edit-tooltip);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--trae-bg-invert, var(--bg-bg-invert));
+  color: var(--trae-text-onaccent, var(--text-text-onaccent));
+  box-shadow: var(--trae-floating-shadow);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.039px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateX(-50%);
+  visibility: hidden;
+}
+
+.trae-edit-panel [data-trae-tooltip]::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  z-index: var(--trae-layer-edit-tooltip);
+  width: 8px;
+  height: 4px;
+  background: var(--trae-bg-invert, var(--bg-bg-invert));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.trae-edit-panel [data-trae-tooltip]:hover::after,
+.trae-edit-panel [data-trae-tooltip]:focus-visible::after,
+.trae-edit-panel [data-trae-tooltip]:hover::before,
+.trae-edit-panel [data-trae-tooltip]:focus-visible::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+.trae-edit-panel .trae-comment-btn {
+  justify-content: center;
+  cursor: pointer;
+  font-family: 'SF Pro Text', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 20px !important;
+  letter-spacing: -0.02em !important;
+  transition: none !important;
+}
+
+.trae-comment-btn:disabled {
+  cursor: not-allowed;
+}
+
+.trae-comment-btn:focus-visible {
+  outline: 2px solid var(--trae-status-primary);
+  outline-offset: 1px;
+}
+
+.trae-comment-btn-primary {
+  background: var(--trae-bg-invert);
+  color: var(--trae-text-onaccent);
+}
+
+.trae-comment-btn-primary:hover:not(:disabled) {
+  background: var(--trae-bg-invert-hover);
+}
+
+.trae-comment-btn-primary:active:not(:disabled) {
+  background: var(--trae-bg-invert-active);
+}
+
+.trae-comment-btn-primary:disabled {
+  background: var(--trae-bg-invert-disabled);
+  color: var(--trae-text-disabled);
+}
+
+.trae-comment-btn-secondary {
+  background: var(--trae-bg-overlay-l2);
+  color: var(--trae-text-default);
+}
+
+.trae-comment-btn-secondary:hover:not(:disabled) {
+  background: var(--trae-bg-overlay-l3);
+}
+
+.trae-comment-btn-secondary:active:not(:disabled) {
+  background: var(--trae-bg-overlay-l4);
+}
+
+.trae-comment-btn-secondary:disabled {
+  background: var(--trae-bg-overlay-l2);
+  color: var(--trae-text-disabled);
+}
+
+.trae-comment-btn-text {
+  background: transparent;
+  color: var(--trae-text-default);
+}
+
+.trae-comment-btn-text:hover:not(:disabled) {
+  border-radius: 8px;
+  background: var(--bg-bg-overlay-l1, var(--trae-bg-overlay-l1));
+  color: var(--trae-text-default-hover);
+}
+
+.trae-comment-btn-text:active:not(:disabled) {
+  border-radius: 8px;
+  background: var(--trae-bg-overlay-l2);
+  color: var(--trae-text-default-active);
+}
+
+.trae-comment-btn-text:disabled {
+  background: transparent;
+  color: var(--trae-text-disabled);
+}
+
+.trae-marking-btn {
+  justify-content: center;
+}
+
+.trae-marking-btn:hover:not(:disabled) {
+  background: var(--trae-bg-overlay-l1) !important;
+}
+
+.trae-marking-btn-active {
+  background: var(--bg-bg-brand-disabled, rgba(75, 63, 227, 0.22)) !important;
+  color: var(--icon-icon-brand, var(--trae-icon-brand)) !important;
+}
+
+.trae-marking-btn-active:hover {
+  background: var(--bg-bg-brand-popup, rgba(170, 183, 255, 0.36)) !important;
+  color: var(--icon-icon-brand, var(--trae-icon-brand)) !important;
+}
+
+.trae-marking-btn:active:not(:disabled) {
+  background: var(--trae-bg-overlay-l2) !important;
+}
+
+.trae-marking-btn:disabled {
+  color: var(--trae-text-disabled) !important;
+  cursor: not-allowed !important;
+}
+
+.trae-action-button-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--trae-icon-secondary);
+  flex-shrink: 0;
+}
+
+.trae-shortcut-container {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.trae-shortcut-container > svg {
+  display: block !important;
+  width: 12px !important;
+  height: 12px !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.trae-shortcut-key {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 12px;
+  color: var(--trae-icon-secondary);
+}
+
+.trae-add-to-chat-divider {
+  width: 2px;
+  height: 12px;
+  padding: 0 6px;
+  box-sizing: content-box;
+  background-clip: content-box;
+  background-color: var(--trae-border-l2);
+  flex-shrink: 0;
+}
+
+.trae-editor-view {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  padding: 8px;
+  background: transparent;
+}
+
+.trae-editor-text-container {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  background: var(--trae-bg-overlay-l1);
+  border: 1px solid var(--trae-border-l3);
+  border-radius: 4px;
+  gap: 8px;
+}
+
+.trae-editor-textarea {
+  flex: 1;
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--trae-text-default);
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+  max-height: 140px;
+}
+
+.trae-editor-textarea::placeholder {
+  color: var(--trae-text-tertiary);
+}
+
+.trae-editor-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.2s ease-out,
+    opacity 0.2s ease-out,
+    margin-top 0.2s ease-out;
+}
+
+.trae-editor-action-bar-visible {
+  max-height: 32px !important;
+  opacity: 1 !important;
+  margin-top: 8px !important;
+}
+
+.trae-add-to-chat-card .trae-editor-cancel-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  padding: 0 4px !important;
+  background: var(--trae-bg-overlay-l2) !important;
+  border: none !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.trae-add-to-chat-card .trae-editor-cancel-button:hover {
+  background: var(--trae-bg-overlay-l3) !important;
+}
+
+.trae-add-to-chat-card .trae-editor-cancel-button:active {
+  background: var(--trae-bg-overlay-l3) !important;
+}
+
+.trae-add-to-chat-card .trae-editor-cancel-button:focus-visible {
+  outline: 2px solid var(--trae-status-primary);
+  outline-offset: 1px;
+}
+
+.trae-editor-cancel-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--trae-text-default);
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.trae-add-to-chat-card .trae-editor-submit-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  padding: 0 8px !important;
+  background: var(--trae-bg-invert) !important;
+  border: none !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.trae-add-to-chat-card .trae-editor-submit-button:hover {
+  background: var(--trae-bg-invert-hover) !important;
+}
+
+.trae-add-to-chat-card .trae-editor-submit-button:active {
+  background: var(--trae-bg-invert-active) !important;
+}
+
+.trae-add-to-chat-card .trae-editor-submit-button:focus-visible {
+  outline: 2px solid var(--trae-status-primary);
+  outline-offset: 1px;
+}
+
+.trae-editor-submit-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--trae-text-onaccent);
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.trae-editor-submit-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: var(--trae-icon-onaccent);
+  flex-shrink: 0;
+}
+
+.trae-success-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  height: 32px;
+  white-space: nowrap;
+}
+
+.trae-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--trae-status-success);
+  flex-shrink: 0;
+}
+
+.trae-success-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--trae-text-default);
+  user-select: none;
+}
+</style><style data-trae-pptx-captured-css="true">:root { --bg: #080e1c; --panel: #0f1a2e; --panel2: #111f36; --line: #1d2c47; --text: #e8eefc; --muted: #8fa3c4; --dim: #5f7396; --blue: #60a5fa; --green: #34d399; --red: #f87171; --gold: #fbbf24; --violet: #a78bfa; }
+* { box-sizing: border-box; }
+body { margin: 0px; background: radial-gradient(1200px 600px at 20% -10%,#12203a 0%,var(--bg) 55%); color: var(--text); font-family: "PingFang SC", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1600px; margin: 0px auto; padding: 28px 22px 60px; }
+header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+h1 { font-size: 22px; margin: 0px; letter-spacing: 0.5px; font-weight: 600; }
+h1 .v { font-size: 12px; color: var(--blue); border: 1px solid rgb(42, 74, 117); background: rgb(18, 34, 64); padding: 1px 7px; border-radius: 999px; vertical-align: 3px; margin-left: 8px; letter-spacing: 1px; }
+.sub { color: var(--muted); font-size: 12.5px; margin: 6px 0px 0px; }
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button, select { font-family: inherit; font-size: 13px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; outline: none; }
+button:hover { border-color: rgb(47, 74, 114); background: rgb(21, 39, 67); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.primary { background: linear-gradient(135deg, rgb(29, 78, 216), rgb(37, 99, 235)); border-color: rgb(59, 130, 246); font-weight: 600; padding: 10px 22px; box-shadow: rgba(37, 99, 235, 0.28) 0px 6px 18px; }
+.primary:hover { background: linear-gradient(135deg, rgb(37, 99, 235), rgb(59, 130, 246)); }
+.ghost { background: transparent; }
+.card { background: linear-gradient(rgba(17, 31, 54, 0.92), rgba(12, 22, 39, 0.92)); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.kpi b { display: block; font-size: 19px; font-weight: 600; letter-spacing: 0.3px; }
+.kpi span { color: var(--muted); font-size: 11.5px; letter-spacing: 0.6px; }
+.regime { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.badge { font-size: 16px; font-weight: 700; padding: 6px 16px; border-radius: 10px; letter-spacing: 1px; }
+.badge.offensive { background: rgba(52, 211, 153, 0.13); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+.badge.overbought { background: rgba(251, 146, 60, 0.13); color: rgb(251, 146, 60); border: 1px solid rgba(251, 146, 60, 0.35); }
+.badge.bottom_rebound { background: rgba(96, 165, 250, 0.13); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.35); }
+.badge.pullback { background: rgba(45, 212, 191, 0.12); color: rgb(45, 212, 191); border: 1px solid rgba(45, 212, 191, 0.35); }
+.badge.defensive { background: rgba(251, 191, 36, 0.12); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.35); }
+.badge.risk_off { background: rgba(248, 113, 113, 0.12); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.35); }
+.regime .metrics { display: flex; gap: 22px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; }
+.regime .metrics b { color: var(--text); font-weight: 600; margin-left: 5px; }
+.regime .metrics em { font-style: normal; }
+.advice { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+.progress { margin-top: 14px; }
+.bar { height: 6px; background: rgb(11, 21, 38); border-radius: 99px; overflow: hidden; border: 1px solid rgb(22, 35, 58); }
+.bar i { display: block; height: 100%; width: 0px; background: linear-gradient(90deg, rgb(37, 99, 235), rgb(52, 211, 153)); transition: width 0.25s; }
+.ptext { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 6px; }
+h2 { font-size: 15px; margin: 0px 0px 12px; font-weight: 600; letter-spacing: 0.4px; display: flex; align-items: center; gap: 8px; }
+h2::before { content: ""; width: 3px; height: 14px; background: var(--blue); border-radius: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { color: var(--dim); font-weight: 500; text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--line); font-size: 11.5px; letter-spacing: 0.5px; white-space: nowrap; }
+th.l, td.l { text-align: left; }
+td { padding: 10px 8px; border-bottom: 1px solid rgb(20, 32, 53); text-align: right; white-space: nowrap; }
+tbody tr.row { cursor: pointer; transition: background 0.15s; }
+tbody tr.row:hover { background: rgb(18, 32, 58); }
+tbody tr.detail td { background: rgb(11, 22, 38); padding: 0px; border-bottom: 1px solid var(--line); }
+.detail-box { padding: 14px 16px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
+.detail-box h4 { margin: 0px 0px 6px; font-size: 12px; color: var(--dim); font-weight: 500; letter-spacing: 0.8px; }
+.detail-box ul { margin: 0px; padding-left: 16px; color: rgb(199, 213, 236); font-size: 12.5px; }
+.detail-box li { margin: 3px 0px; }
+.subscores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.subscores div { background: rgb(15, 28, 48); border: 1px solid rgb(23, 37, 61); border-radius: 8px; padding: 6px 8px; font-size: 11.5px; color: var(--muted); }
+.subscores b { display: block; color: var(--text); font-size: 13px; }
+.grade { font-weight: 600; }
+.g-S { color: var(--gold); }
+.g-A { color: var(--green); }
+.g-B { color: var(--blue); }
+.g-C { color: var(--muted); }
+.up { color: var(--red); }
+.down { color: var(--green); }
+.code { color: var(--dim); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.empty { text-align: center; padding: 34px 10px; }
+.empty .tag { display: inline-block; font-size: 11px; letter-spacing: 2px; color: var(--red); margin-bottom: 8px; }
+.empty h3 { margin: 0px 0px 6px; font-size: 18px; }
+.empty p { margin: 0px; color: var(--muted); font-size: 13px; }
+.watch { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.wcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; }
+.wcard .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wcard .nm { font-weight: 600; }
+.wcard .meta { color: var(--muted); font-size: 11.5px; margin-top: 5px; }
+.foot { color: var(--dim); font-size: 11.5px; margin-top: 22px; line-height: 1.8; }
+.rowbtn { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.pill { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; }
+.warn { color: var(--gold); font-size: 12px; }
+.bt-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.bt-toolbar label { color: var(--muted); font-size: 12.5px; display: flex; gap: 6px; align-items: center; }
+input[type="date"], input[type="text"], .bt-toolbar select { font-family: inherit; font-size: 13px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; outline: none; color-scheme: dark; }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85) sepia(1) saturate(5) hue-rotate(180deg); cursor: pointer; opacity: 0.9; }
+input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
+.bt-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin: 14px 0px 4px; }
+.bt-sum .kpi { padding: 10px 12px; }
+.bt-sum .kpi b { font-size: 17px; }
+.bt-note { color: var(--dim); font-size: 11.5px; margin-top: 10px; line-height: 1.7; }
+.bt-empty { color: var(--muted); font-size: 13px; padding: 16px 4px; }
+.hbtn { background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; font-size: 11px; color: var(--muted); }
+.bf-mark { color: var(--blue); font-size: 11px; cursor: help; }
+.eval-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; margin-bottom: 6px; }
+.eval-advice { font-size: 15px; font-weight: 600; margin: 8px 0px 12px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.eval-advice span { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+#evalBody h4 { font-size: 12px; color: var(--dim); margin: 14px 0px 6px; font-weight: 500; letter-spacing: 0.5px; }
+#evalBody ul { margin: 0px; padding-left: 18px; color: rgb(199, 213, 236); font-size: 12.5px; }
+#evalBody li { margin: 3px 0px; }
+@media (max-width: 760px) {
+  .detail-box { grid-template-columns: 1fr; }
+  th:nth-child(4), td:nth-child(4), th:nth-child(6), td:nth-child(6) { display: none; }
+}
+:root { --trae-layer-image-download: 89990; --trae-layer-browser-inspect-overlay: 90000; --trae-layer-browser-inspect-highlight: 90010; --trae-layer-browser-inspect-action: 90020; --trae-layer-text-selection-action: 90030; --trae-layer-edit-tooltip: 100095; }
+:root, [data-trae-theme="dark"] { --trae-bg-base-default: #171717; --trae-bg-menu: #222427; --trae-bg-overlay-l1: rgba(255, 255, 255, 0.04); --trae-bg-overlay-l2: rgba(255, 255, 255, 0.08); --trae-bg-overlay-l3: rgba(255, 255, 255, 0.12); --trae-bg-overlay-l4: rgba(255, 255, 255, 0.16); --trae-bg-invert: #f5f9fe; --trae-bg-invert-hover: #e8ecf0; --trae-bg-invert-active: #dce0e4; --trae-bg-invert-disabled: rgba(224, 226, 242, 0.12); --bg-bg-brand-disabled: rgba(75, 63, 227, 0.35); --bg-bg-brand-popup: rgba(106, 111, 255, 0.15); --trae-border-l1: #e0e2f217; --trae-border-l2: rgba(255, 255, 255, 0.12); --trae-border-l3: rgba(255, 255, 255, 0.08); --trae-border-neutral-l3: rgba(229, 229, 229, 0.20); --trae-border-brand: #6a6fff; --trae-text-default: #f5f9fe; --trae-text-default-hover: #f5f9fe; --trae-text-default-active: #f5f9fe; --trae-text-secondary: rgba(245, 249, 254, 0.5); --trae-text-tertiary: rgba(245, 249, 254, 0.4); --trae-text-disabled: #666b75; --trae-text-onaccent: #222427; --trae-icon-default: #f5f9fe; --trae-icon-secondary: rgba(245, 249, 254, 0.5); --trae-icon-brand: #6a6fff; --icon-icon-brand: var(--trae-icon-brand); --trae-icon-onaccent: #222427; --trae-status-success: #22c55e; --trae-status-primary: #3b82f6; --trae-status-primary-default: #387bff; --trae-status-primary-surface-l1: rgba(53, 121, 255, 0.18); --trae-status-success-default: #33c192; --trae-status-success-surface-l1: rgba(0, 165, 110, 0.18); --trae-status-error-default: #f65a5a; --trae-status-error-surface-l1: rgba(246, 70, 70, 0.18); --trae-annotation-marker-bg: #4b3fe3; --trae-annotation-marker-text: #ffffff; --trae-annotation-region-border: var(--trae-status-primary-default); --trae-region-outside-mask-bg: rgba(0, 0, 0, 0.32); --trae-panel-shadow: 0px 6px 24px -1px rgba(0, 0, 0, 0.16); --trae-floating-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2); --trae-shadow-elevation-50: 0 1px 2px -1px rgba(0, 0, 0, 0.45); --text-text-default: var(--trae-text-default); --text-text-onaccent: var(--trae-text-onaccent); --bg-bg-menu: var(--trae-bg-menu); --bg-bg-white: var(--trae-bg-menu); --bg-bg-invert: var(--trae-bg-invert); --bg-bg-invert-disabled: var(--trae-bg-invert-disabled); --bg-bg-overlay-l1: var(--trae-bg-overlay-l1); --bg-bg-overlay-l2: var(--trae-bg-overlay-l2); --bg-bg-overlay-l3: var(--trae-bg-overlay-l3); --border-border-neutral-l1: var(--trae-border-l1); --border-border-brand: var(--trae-border-brand); --border-border-brand-half: rgba(106, 111, 255, 0.4); --status-error-default: var(--trae-status-error-default); --status-error-surface-l1: var(--trae-status-error-surface-l1); --radius-radius-md-12: 12px; --spacers-spacer-0: 0; --spacers-spacer-6: 6px; }
+[data-trae-theme="light"] { --trae-bg-base-default: #fafafa; --trae-bg-menu: #ffffff; --trae-bg-overlay-l1: rgba(0, 0, 0, 0.04); --trae-bg-overlay-l2: rgba(0, 0, 0, 0.06); --trae-bg-overlay-l3: rgba(0, 0, 0, 0.08); --trae-bg-overlay-l4: rgba(0, 0, 0, 0.12); --trae-bg-invert: #1f2328; --trae-bg-invert-hover: #32383f; --trae-bg-invert-active: #444d56; --trae-bg-invert-disabled: rgba(115, 115, 115, 0.20); --bg-bg-brand-disabled: rgba(75, 63, 227, 0.22); --bg-bg-brand-popup: rgba(170, 183, 255, 0.36); --trae-border-l1: rgba(0, 0, 0, 0.1); --trae-border-l2: rgba(0, 0, 0, 0.12); --trae-border-l3: rgba(0, 0, 0, 0.08); --trae-border-neutral-l3: rgba(115, 115, 115, 0.36); --trae-border-brand: #4b3fe3; --trae-text-default: #1f2328; --trae-text-default-hover: #111214; --trae-text-default-active: #111214; --trae-text-secondary: rgba(31, 35, 40, 0.5); --trae-text-tertiary: rgba(31, 35, 40, 0.4); --trae-text-disabled: #a1a1a1; --trae-text-onaccent: #ffffff; --trae-icon-default: #1f2328; --trae-icon-secondary: rgba(31, 35, 40, 0.5); --trae-icon-brand: #4b3fe3; --icon-icon-brand: var(--trae-icon-brand); --trae-icon-onaccent: #ffffff; --trae-status-success: #22c55e; --trae-status-primary: #3b82f6; --trae-status-primary-default: #2f74ff; --trae-status-primary-surface-l1: rgba(47, 116, 255, 0.12); --trae-status-success-default: #15a877; --trae-status-success-surface-l1: rgba(64, 176, 139, 0.12); --trae-status-error-default: #e8463a; --trae-status-error-surface-l1: rgba(232, 70, 58, 0.12); --trae-annotation-marker-bg: #4b3fe3; --trae-annotation-marker-text: #ffffff; --trae-annotation-region-border: var(--trae-status-primary-default); --trae-region-outside-mask-bg: rgba(0, 0, 0, 0.18); --trae-panel-shadow: 0px 6px 24px -1px rgba(24, 24, 24, 0.06); --trae-floating-shadow: 0px 2px 8px 0px rgba(24, 24, 24, 0.2); --trae-shadow-elevation-50: 0 1px 2px -1px rgba(24, 24, 24, 0.08); --text-text-default: var(--trae-text-default); --text-text-onaccent: var(--trae-text-onaccent); --bg-bg-menu: var(--trae-bg-menu); --bg-bg-white: var(--trae-bg-menu); --bg-bg-invert: var(--trae-bg-invert); --bg-bg-invert-disabled: var(--trae-bg-invert-disabled); --bg-bg-overlay-l1: var(--trae-bg-overlay-l1); --bg-bg-overlay-l2: var(--trae-bg-overlay-l2); --bg-bg-overlay-l3: var(--trae-bg-overlay-l3); --border-border-neutral-l1: var(--trae-border-l1); --border-border-brand: var(--trae-border-brand); --border-border-brand-half: rgba(75, 63, 227, 0.4); --status-error-default: var(--trae-status-error-default); --status-error-surface-l1: var(--trae-status-error-surface-l1); --radius-radius-md-12: 12px; --spacers-spacer-0: 0; --spacers-spacer-6: 6px; }
+@keyframes trae-spin { 
+  100% { transform: rotate(360deg); }
+}
+@keyframes trae-edit-bar-enter { 
+  0% { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+@keyframes trae-edit-bar-leave { 
+  0% { opacity: 1; transform: translateY(0px) scale(1); }
+  100% { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+@keyframes trae-edit-panel-leave { 
+  0% { opacity: 1; transform: translateY(0px) scale(1); }
+  100% { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+.trae-edit-mode-active:not(.trae-edit-mode-dragging) body :not([data-trae-edit-ui]):not([data-trae-edit-ui] *) { transition: none !important; animation-play-state: paused !important; }
+.trae-edit-mode-reorder-hit-test [data-trae-edit-ui]:not(.trae-edit-pointer-shield):not(.trae-edit-panel), .trae-edit-mode-reorder-hit-test [data-trae-edit-ui]:not(.trae-edit-pointer-shield):not(.trae-edit-panel) * { pointer-events: none !important; }
+.trae-browser-inspect-overlay { position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; z-index: var(--trae-layer-browser-inspect-overlay); pointer-events: auto; background: transparent; }
+.trae-browser-inspect-highlight-box { position: absolute; top: 0px; left: 0px; z-index: var(--trae-layer-browser-inspect-highlight); display: none; }
+.trae-browser-inspect-highlight-tag { position: absolute; left: 0px; top: 0px; height: 18px; padding: 0px 6px; box-sizing: border-box; border-radius: 4px; background-color: var(--trae-status-success-default); color: var(--trae-text-onaccent); font-size: 12px; font-weight: 400; display: none; align-items: center; z-index: var(--trae-layer-browser-inspect-action); }
+.trae-browser-inspect-highlight-box-show { display: flex; }
+.trae-browser-inspect-highlight-tag.trae-browser-inspect-highlight-box-show { display: none; }
+.trae-browser-inspect-select-button.trae-browser-inspect-highlight-box-show { display: block !important; }
+.trae-browser-inspect-select-button { position: absolute; top: 0px; left: 0px; display: none; z-index: var(--trae-layer-browser-inspect-action); }
+.trae-browser-inspect-select-highlight-box { background: transparent !important; }
+.trae-browser-inspect-select-highlight-box .trae-browser-inspect-highlight-tag { background-color: var(--trae-status-success-default); }
+.trae-add-to-chat-card, .trae-add-to-chat-card *, .trae-add-to-chat-card ::before, .trae-add-to-chat-card ::after { box-sizing: border-box !important; }
+.trae-add-to-chat-card { display: block; transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s cubic-bezier(0.4, 0, 0.2, 1); width: auto !important; min-width: 0px !important; max-width: none !important; height: auto !important; min-height: 0px !important; max-height: none !important; margin: 0px !important; padding: 0px !important; overflow: hidden !important; background: var(--trae-bg-menu) !important; border: 1px solid var(--trae-border-l1) !important; border-radius: 8px !important; box-shadow: var(--trae-floating-shadow) !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; }
+.trae-add-to-chat-content { position: relative; width: max-content !important; min-width: 0px !important; height: auto !important; min-height: 0px !important; margin: 0px !important; padding: 0px !important; }
+.trae-fade-exit { opacity: 0; transition: opacity 0.15s ease-out; }
+.trae-fade-enter { opacity: 1; transition: opacity 0.2s ease-in; }
+.trae-buttons-view { align-items: center; display: flex !important; width: max-content !important; min-width: 0px !important; height: auto !important; min-height: 0px !important; margin: 0px !important; gap: 6px !important; padding: 4px !important; background: transparent !important; }
+.trae-add-to-chat-card button { width: auto !important; min-width: 0px !important; max-width: none !important; height: auto !important; min-height: 0px !important; max-height: none !important; margin: 0px !important; box-shadow: none !important; font: inherit !important; letter-spacing: 0px !important; appearance: none !important; transform: none !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+.trae-add-to-chat-card .trae-action-button { align-items: center; cursor: pointer; display: inline-flex !important; height: 24px !important; min-height: 24px !important; max-height: 24px !important; gap: 4px !important; padding: 4px 8px !important; background: transparent !important; border: none !important; border-radius: 4px !important; transform: none !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+.trae-add-to-chat-card .trae-action-button:hover { background: var(--trae-bg-overlay-l2) !important; }
+.trae-add-to-chat-card .trae-action-button:active { background: var(--trae-bg-overlay-l3) !important; }
+.trae-add-to-chat-card .trae-action-button:focus-visible { outline: 2px solid var(--trae-status-primary); outline-offset: 1px; }
+.trae-action-button-icon { align-items: center; justify-content: center; color: var(--trae-icon-default); flex-shrink: 0; display: flex !important; width: 16px !important; min-width: 16px !important; max-width: 16px !important; height: 16px !important; min-height: 16px !important; max-height: 16px !important; margin: 0px !important; padding: 0px !important; }
+.trae-action-button-icon > svg { display: block !important; width: 16px !important; height: 16px !important; max-width: none !important; max-height: none !important; }
+.trae-action-button-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; line-height: 16px; color: var(--trae-text-default); white-space: nowrap; margin: 0px !important; padding: 0px !important; }
+.trae-edit-toolbar-button-active { background: var(--bg-bg-brand-disabled, rgba(75, 63, 227, 0.22)) !important; color: var(--icon-icon-brand, #4b3fe3) !important; font-weight: bold !important; }
+.trae-edit-toolbar-button-active:hover { background: var(--bg-bg-brand-popup, rgba(170, 183, 255, 0.36)) !important; }
+.trae-edit-toolbar button[data-action="alignment-dropdown"]:hover, .trae-edit-toolbar button[data-action="text-align-dropdown"]:hover, .trae-edit-toolbar button[data-action="font-decrease"]:hover, .trae-edit-toolbar button[data-action="font-increase"]:hover, .trae-edit-toolbar button[data-action^="align-"]:hover { border-radius: 8px; background: var(--bg-bg-overlay-l1, rgba(115, 115, 115, 0.08)) !important; }
+.trae-edit-toolbar button[data-action="alignment-dropdown"]:active, .trae-edit-toolbar button[data-action="text-align-dropdown"]:active, .trae-edit-toolbar button[data-action="font-decrease"]:active, .trae-edit-toolbar button[data-action="font-increase"]:active, .trae-edit-toolbar button[data-action^="align-"]:active { border-radius: 8px; background: var(--bg-bg-overlay-l2, rgba(115, 115, 115, 0.12)) !important; }
+.trae-comment-input { background: transparent; color: var(--trae-text-default); caret-color: var(--trae-text-default); }
+.trae-comment-input::placeholder { color: var(--trae-text-tertiary); }
+.trae-edit-panel, .trae-edit-panel *, .trae-edit-panel ::before, .trae-edit-panel ::after { box-sizing: border-box !important; }
+.trae-edit-panel { min-width: 0px !important; max-width: none !important; min-height: 0px !important; max-height: none !important; margin: 0px !important; padding: 0px !important; background: var(--trae-bg-menu) !important; border: 1px solid var(--trae-border-l1) !important; border-radius: 12px !important; box-shadow: var(--trae-panel-shadow) !important; }
+.trae-point-edit-bar { width: max-content !important; min-width: 0px !important; height: auto !important; min-height: 0px !important; margin: 0px !important; padding: 8px !important; gap: 6px !important; background: var(--trae-bg-menu) !important; }
+.trae-point-edit-actions { width: max-content !important; min-width: 0px !important; min-height: 0px !important; margin: 0px !important; padding: 0px !important; }
+.trae-edit-panel button { margin: 0px !important; box-shadow: none !important; transform: none !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; appearance: none !important; }
+.trae-point-edit-bar button { width: auto !important; min-width: 0px !important; max-width: none !important; height: 28px !important; min-height: 28px !important; max-height: 28px !important; margin: 0px !important; box-shadow: none !important; font: inherit !important; letter-spacing: 0px !important; appearance: none !important; transform: none !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+.trae-point-edit-bar button:not(.trae-edit-toolbar-button-active) { background: transparent !important; color: var(--trae-icon-default) !important; }
+.trae-point-edit-bar button:not(.trae-edit-toolbar-button-active):hover { background: var(--trae-bg-overlay-l1) !important; }
+.trae-point-edit-bar button[data-action="font-decrease"], .trae-point-edit-bar button[data-action="font-increase"], .trae-point-edit-bar button[data-action="bold"], .trae-point-edit-bar .trae-btn-replace-image, .trae-point-edit-bar .trae-btn-regenerate-image, .trae-point-edit-bar .trae-btn-delete-element { width: 28px !important; min-width: 28px !important; max-width: 28px !important; padding: 0px !important; }
+.trae-point-edit-bar button[data-action="alignment-dropdown"], .trae-point-edit-bar button[data-action="text-align-dropdown"] { padding: 0px 6px 0px 8px !important; }
+.trae-point-edit-bar .trae-btn-ai-edit { padding: 0px 6px !important; }
+.trae-font-size-display { width: 32px !important; min-width: 32px !important; max-width: 32px !important; height: 28px !important; min-height: 28px !important; max-height: 28px !important; margin: 0px !important; padding: 0px !important; }
+.trae-edit-panel svg[width="16"] { width: 16px !important; height: 16px !important; max-width: none !important; max-height: none !important; }
+.trae-edit-panel svg[width="12"] { width: 12px !important; height: 12px !important; max-width: none !important; max-height: none !important; }
+.trae-point-edit-bar, .trae-point-comment-input-bar, .trae-comment-only-panel { transform-origin: center top; will-change: opacity, transform; }
+.trae-edit-panel:not(.trae-edit-panel-leave) { pointer-events: auto !important; }
+.trae-edit-bar-enter { animation: trae-edit-bar-enter var(--transition-normal, 0.18s cubic-bezier(0.2, 0, 0, 1)) both; }
+.trae-edit-bar-leave { pointer-events: none; animation: trae-edit-bar-leave var(--transition-fast, 0.14s ease) both; }
+.trae-edit-panel-leave { pointer-events: none; animation: trae-edit-panel-leave var(--transition-fast, 0.14s ease) both; }
+.trae-edit-panel [data-trae-tooltip] { position: relative; }
+.trae-edit-panel [data-trae-tooltip]::after { content: attr(data-trae-tooltip); position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: var(--trae-layer-edit-tooltip); padding: 6px 10px; border-radius: 6px; background: var(--trae-bg-invert, var(--bg-bg-invert)); color: var(--trae-text-onaccent, var(--text-text-onaccent)); box-shadow: var(--trae-floating-shadow); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; font-size: 11px; font-weight: 500; line-height: 16px; letter-spacing: 0.039px; white-space: nowrap; pointer-events: none; box-sizing: border-box; opacity: 0; transform: translateX(-50%); visibility: hidden; }
+.trae-edit-panel [data-trae-tooltip]::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 5px); z-index: var(--trae-layer-edit-tooltip); width: 8px; height: 4px; background: var(--trae-bg-invert, var(--bg-bg-invert)); clip-path: polygon(0px 0px, 100% 0px, 50% 100%); transform: translateX(-50%); pointer-events: none; opacity: 0; visibility: hidden; }
+.trae-edit-panel [data-trae-tooltip]:hover::after, .trae-edit-panel [data-trae-tooltip]:focus-visible::after, .trae-edit-panel [data-trae-tooltip]:hover::before, .trae-edit-panel [data-trae-tooltip]:focus-visible::before { opacity: 1; visibility: visible; }
+.trae-edit-panel .trae-comment-btn { justify-content: center; cursor: pointer; font-family: "SF Pro Text", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 14px !important; font-weight: 400 !important; line-height: 20px !important; letter-spacing: -0.02em !important; transition: none !important; }
+.trae-comment-btn:disabled { cursor: not-allowed; }
+.trae-comment-btn:focus-visible { outline: 2px solid var(--trae-status-primary); outline-offset: 1px; }
+.trae-comment-btn-primary { background: var(--trae-bg-invert); color: var(--trae-text-onaccent); }
+.trae-comment-btn-primary:hover:not(:disabled) { background: var(--trae-bg-invert-hover); }
+.trae-comment-btn-primary:active:not(:disabled) { background: var(--trae-bg-invert-active); }
+.trae-comment-btn-primary:disabled { background: var(--trae-bg-invert-disabled); color: var(--trae-text-disabled); }
+.trae-comment-btn-secondary { background: var(--trae-bg-overlay-l2); color: var(--trae-text-default); }
+.trae-comment-btn-secondary:hover:not(:disabled) { background: var(--trae-bg-overlay-l3); }
+.trae-comment-btn-secondary:active:not(:disabled) { background: var(--trae-bg-overlay-l4); }
+.trae-comment-btn-secondary:disabled { background: var(--trae-bg-overlay-l2); color: var(--trae-text-disabled); }
+.trae-comment-btn-text { background: transparent; color: var(--trae-text-default); }
+.trae-comment-btn-text:hover:not(:disabled) { border-radius: 8px; background: var(--bg-bg-overlay-l1, var(--trae-bg-overlay-l1)); color: var(--trae-text-default-hover); }
+.trae-comment-btn-text:active:not(:disabled) { border-radius: 8px; background: var(--trae-bg-overlay-l2); color: var(--trae-text-default-active); }
+.trae-comment-btn-text:disabled { background: transparent; color: var(--trae-text-disabled); }
+.trae-marking-btn { justify-content: center; }
+.trae-marking-btn:hover:not(:disabled) { background: var(--trae-bg-overlay-l1) !important; }
+.trae-marking-btn-active { background: var(--bg-bg-brand-disabled, rgba(75, 63, 227, 0.22)) !important; color: var(--icon-icon-brand, var(--trae-icon-brand)) !important; }
+.trae-marking-btn-active:hover { background: var(--bg-bg-brand-popup, rgba(170, 183, 255, 0.36)) !important; color: var(--icon-icon-brand, var(--trae-icon-brand)) !important; }
+.trae-marking-btn:active:not(:disabled) { background: var(--trae-bg-overlay-l2) !important; }
+.trae-marking-btn:disabled { color: var(--trae-text-disabled) !important; cursor: not-allowed !important; }
+.trae-action-button-shortcut { display: flex; align-items: center; gap: 2px; color: var(--trae-icon-secondary); flex-shrink: 0; }
+.trae-shortcut-container { display: flex; align-items: center; gap: 2px; }
+.trae-shortcut-container > svg { display: block !important; width: 12px !important; height: 12px !important; max-width: none !important; max-height: none !important; }
+.trae-shortcut-key { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; line-height: 12px; color: var(--trae-icon-secondary); }
+.trae-add-to-chat-divider { width: 2px; height: 12px; padding: 0px 6px; box-sizing: content-box; background-clip: content-box; background-color: var(--trae-border-l2); flex-shrink: 0; }
+.trae-editor-view { display: flex; flex-direction: column; width: 320px; padding: 8px; background: transparent; }
+.trae-editor-text-container { display: flex; align-items: center; padding: 8px; background: var(--trae-bg-overlay-l1); border: 1px solid var(--trae-border-l3); border-radius: 4px; gap: 8px; }
+.trae-editor-textarea { flex: 1 1 0%; padding: 0px 2px; border: none; background: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 400; line-height: 20px; color: var(--trae-text-default); resize: none; outline: none; overflow-y: auto; max-height: 140px; }
+.trae-editor-textarea::placeholder { color: var(--trae-text-tertiary); }
+.trae-editor-action-bar { display: flex; align-items: center; justify-content: flex-end; gap: 4px; max-height: 0px; opacity: 0; overflow: hidden; transition: max-height 0.2s ease-out, opacity 0.2s ease-out, margin-top 0.2s ease-out; }
+.trae-editor-action-bar-visible { max-height: 32px !important; opacity: 1 !important; margin-top: 8px !important; }
+.trae-add-to-chat-card .trae-editor-cancel-button { align-items: center; justify-content: center; cursor: pointer; display: flex !important; width: auto !important; height: 24px !important; min-height: 24px !important; max-height: 24px !important; padding: 0px 4px !important; background: var(--trae-bg-overlay-l2) !important; border: none !important; border-radius: 4px !important; box-shadow: none !important; transform: none !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+.trae-add-to-chat-card .trae-editor-cancel-button:hover { background: var(--trae-bg-overlay-l3) !important; }
+.trae-add-to-chat-card .trae-editor-cancel-button:active { background: var(--trae-bg-overlay-l3) !important; }
+.trae-add-to-chat-card .trae-editor-cancel-button:focus-visible { outline: 2px solid var(--trae-status-primary); outline-offset: 1px; }
+.trae-editor-cancel-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; line-height: 16px; color: var(--trae-text-default); white-space: nowrap; padding: 0px 4px; }
+.trae-add-to-chat-card .trae-editor-submit-button { align-items: center; justify-content: center; cursor: pointer; display: flex !important; width: auto !important; height: 24px !important; min-height: 24px !important; max-height: 24px !important; padding: 0px 8px !important; background: var(--trae-bg-invert) !important; border: none !important; border-radius: 4px !important; box-shadow: none !important; transform: none !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+.trae-add-to-chat-card .trae-editor-submit-button:hover { background: var(--trae-bg-invert-hover) !important; }
+.trae-add-to-chat-card .trae-editor-submit-button:active { background: var(--trae-bg-invert-active) !important; }
+.trae-add-to-chat-card .trae-editor-submit-button:focus-visible { outline: 2px solid var(--trae-status-primary); outline-offset: 1px; }
+.trae-editor-submit-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; line-height: 16px; color: var(--trae-text-onaccent); white-space: nowrap; padding: 0px 4px; }
+.trae-editor-submit-icon { display: flex; align-items: center; justify-content: center; width: 12px; height: 12px; color: var(--trae-icon-onaccent); flex-shrink: 0; }
+.trae-success-view { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0px 12px; height: 32px; white-space: nowrap; }
+.trae-success-icon { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; color: var(--trae-status-success); flex-shrink: 0; }
+.trae-success-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 400; line-height: 18px; color: var(--trae-text-default); user-select: none; }</style></head>
 <body>
 <div class="wrap">
   <header>
@@ -127,7 +1297,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover{opacity:1}
       </select>
       <button id="clearCache" class="ghost" title="清除本地日线缓存">清缓存</button>
       <button id="run" class="primary">开始选股</button>
-      <button id="stop" class="ghost" disabled>取消</button>
+      <button id="stop" class="ghost" disabled="">取消</button>
     </div>
   </header>
 
@@ -176,6 +1346,13 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover{opacity:1}
     <div class="watch" id="watchBody"></div>
   </div>
 
+  <div class="card" id="scanHistoryCard" style="display:none">
+    <h2>选股记录（本机保存） <span class="pill" style="font-weight:400">双击记录行回放</span></h2>
+    <div class="bt-note" style="margin:-4px 0 10px">记录每次「开始选股」的入选与观察名单；双击记录行可回放当次的市场环境与选股结果。</div>
+    <div id="scanHistoryBody"></div>
+    <div class="rowbtn"><button id="scanClearHistory" class="ghost">清空记录</button></div>
+  </div>
+
   <div class="card" id="evalCard">
     <h2>个股评测：按 V3.20 规则检验单只股票</h2>
     <div class="bt-toolbar">
@@ -188,7 +1365,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover{opacity:1}
   <div class="card" id="btCard">
     <h2>历史复盘：用当前 V3.20 规则回看历史</h2>
     <div class="bt-toolbar">
-      <label>截止日 <input type="date" id="btDate" min="2024-06-03"></label>
+      <label>复盘区间 <input type="date" id="btDate" min="2024-06-03" max="2026-11-07"> 至 <input type="date" id="btDateEnd" min="2024-06-03" max="2026-11-07"></label>
       <label>核心周期
         <select id="btHorizon">
           <option value="3M">3 个月（63 交易日）</option>
@@ -198,11 +1375,11 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover{opacity:1}
       </label>
       <button id="btRun" class="primary">开始复盘</button>
       <button id="btImportBtn" class="ghost">导入复盘记录</button>
-      <input type="file" id="btImport" accept=".json,application/json" hidden>
+      <input type="file" id="btImport" accept=".json,application/json" hidden="">
     </div>
     <div class="progress">
-      <div class="bar"><i id="btBar"></i></div>
-      <div class="ptext"><span id="btMsg">选择历史日期，用该日及之前的数据选股，再用之后真实行情验证</span><span id="btPct">0%</span></div>
+      <div class="bar"><i id="btBar" style="width: 0%;"></i></div>
+      <div class="ptext"><span id="btMsg">选择复盘区间后点击「开始复盘」，区间内每个交易日都会独立复盘一次</span><span id="btPct">0%</span></div>
     </div>
     <div id="btSummary"></div>
     <div id="btBody"></div>
@@ -222,7 +1399,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover{opacity:1}
   <p class="foot" id="srcFoot" style="display:none">
     <span id="srcRun" style="color:var(--muted)"></span>
   </p>
-  <p class="foot" id="dataDirHint">数据存储：检测中 …</p>
+  <p class="foot" id="dataDirHint">数据存储：系统用户目录（安装目录不可写，已自动回退：无法定位安装目录）</p>
 </div>
 
 <script>
@@ -2450,6 +3627,16 @@ async function runScan() {
 
     renderRegime(regime, state.stats);
     renderResults(picked, watch, regime, state.stats);
+    // 选股记录：按数据日存档，双击可回放当次结果（同数据日重跑会覆盖）
+    saveScanRecord({
+      asof: index.lastDate, dataDate: index.lastDate,
+      regimeLabel: regime.label, regimeCode: regime.code,
+      breadth, n: picked.length, watchN: watch.length,
+      avgRR: picked.length ? picked.reduce((s, r) => s + r.riskReward, 0) / picked.length : null,
+      elapsed: state.stats.elapsed,
+      scope: limit ? "preview" : "all",
+      regime, stats: state.stats, picked, watch,
+    });
     const srcLine = $("srcRun");
     if (srcLine) {
       srcLine.textContent = `本次运行：数据日期 ${index.lastDate}｜分析 ${analyses.length} 只（命中 ${hits}、当日刷新 ${refreshed}、增量 ${incOk}、全量重建 ${fullOk}、补缺 ${filledRoots} 根、失败 ${failed}）`
@@ -2505,9 +3692,14 @@ function renderRegime(regime, st) {
   }
 }
 
-function rowHtml(r, i) {
+function rowHtml(r, i, live) {
   const a = r.a;
   const space = `+${(r.expLow * 100).toFixed(0)}%~+${(r.expHigh * 100).toFixed(0)}%`;
+  const target = r.targetPrice != null ? r.targetPrice.toFixed(2) : "—";
+  // 当前价：实时扫描即建议买入价（当日收盘）；回放时由 live Map 提供最新收盘价，取不到则显示 —
+  const q = live ? live.get(a.code) : null;
+  const cur = live === undefined ? a.price : (q && q.price != null ? q.price : null);
+  const chg = live === undefined ? 0 : (q && q.chg != null ? q.chg : null);
   return `<tr class="row" data-i="${i}">
     <td class="l">${i + 1}</td>
     <td class="l code">${a.code}</td>
@@ -2516,9 +3708,12 @@ function rowHtml(r, i) {
     <td class="l grade g-${r.gradeCode}">${r.grade}</td>
     <td>${r.total.toFixed(1)}</td>
     <td>${r.certainty.toFixed(0)}</td>
-    <td>${a.price.toFixed(2)}</td>
+    <td title="建议买入价：按当日收盘价分批介入，具体点位见展开的介入计划">${a.price.toFixed(2)}</td>
+    <td class="down" title="收盘跌破即离场，跳空低开按开盘价成交">${r.invalidation.toFixed(2)} (${(r.riskPct * 100).toFixed(1)}%)</td>
+    <td class="up" title="预期上沿参考价，触达后按移动止盈/锁盈规则离场，非硬性卖点">${target}</td>
+    <td title="最近一个交易日收盘价，回放历史记录时自动更新">${cur == null ? "—" : cur.toFixed(2)}</td>
+    <td class="${chg == null ? "muted" : (chg === 0 ? "muted" : cls(chg))}" title="收益率 = 当前价 / 建议买入价 - 1">${chg == null ? "—" : (chg === 0 ? "0.0%" : fmt(chg))}</td>
     <td class="up">${space}</td>
-    <td class="muted">${r.invalidation.toFixed(2)} (${(r.riskPct * 100).toFixed(1)}%)</td>
     <td>${r.riskReward.toFixed(2)}</td>
   </tr>`;
 }
@@ -2539,7 +3734,7 @@ function detailHtml(r) {
     ["ATR%", a.atrPct.toFixed(1) + "%"], ["止损", r.riskPct.toFixed(1) + "%"],
     ...(r.exp3m != null ? [["3 个月空间", (r.exp3m * 100).toFixed(0) + "%" + (r.meets30 ? " ✓" : "")]] : []),
   ].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join("");
-  return `<tr class="detail"><td colspan="11"><div class="detail-box">
+  return `<tr class="detail"><td colspan="14"><div class="detail-box">
     <div>
       <h4>推荐理由</h4><ul>${r.reasons.map((x) => `<li>${x}</li>`).join("")}</ul>
       <h4 style="margin-top:10px">风险提示</h4><ul>${r.risks.map((x) => `<li>${x}</li>`).join("")}</ul>
@@ -2553,7 +3748,7 @@ function detailHtml(r) {
   </div></td></tr>`;
 }
 
-function renderResults(picked, watch, regime, st) {
+function renderResults(picked, watch, regime, st, liveMap) {
   $("resultCard").style.display = "block";
   $("notePill").textContent = `${regime.label} · 数据日 ${st.dataDate} · 分析 ${st.analyzed} 只` +
     (st.covered && st.covered < st.prefiltered ? ` · 分层覆盖前 ${st.covered} 只` : "") +
@@ -2566,11 +3761,15 @@ function renderResults(picked, watch, regime, st) {
       仅保留观察名单跟踪。${watch.length ? "" : "本次未生成观察名单。"}</p>
     </div>`;
   } else {
+    // 统一列：建议买入 / 止损 / 止盈 / 当前价 / 收益率（回放时当前价与收益率自动更新）
     body.innerHTML = `<table><thead><tr>
       <th class="l">#</th><th class="l">代码</th><th class="l">名称</th><th class="l">阶段</th>
-      <th class="l">评级</th><th>评分</th><th>确定性</th><th>现价</th><th>1-3月空间</th>
-      <th>失效位</th><th>盈亏比</th></tr></thead>
-      <tbody>${picked.map(rowHtml).join("")}${picked.map(detailHtml).join("")}</tbody></table>`;
+      <th class="l">评级</th><th>评分</th><th>确定性</th><th>建议买入</th><th>止损价</th><th>止盈价</th>
+      <th>当前价</th><th>收益率</th><th>1-3月空间</th><th>盈亏比</th></tr></thead>
+      <tbody>${picked.map((r, i) => rowHtml(r, i, liveMap)).join("")}${picked.map(detailHtml).join("")}</tbody></table>` +
+      (liveMap !== undefined
+        ? `<div class="bt-note">当前价为回放时获取的最近一个交易日收盘价${liveMap.quoteDate ? `（数据截至 ${liveMap.quoteDate}）` : ""}；收益率 = 当前价 / 建议买入价 - 1，用于回看当时所选股票的实际表现。</div>`
+        : "");
     const rows = Array.from(body.querySelectorAll("tr.row"));
     rows.forEach((tr) => tr.addEventListener("click", () => {
       const detail = tr.nextElementSibling;
@@ -2585,11 +3784,16 @@ function renderResults(picked, watch, regime, st) {
   }
 
   $("watchCard").style.display = watch.length ? "block" : "none";
-  $("watchBody").innerHTML = watch.map((r) => `
+  $("watchBody").innerHTML = watch.map((r) => {
+    const q = liveMap ? liveMap.get(r.a.code) : null;
+    const liveTxt = liveMap === undefined ? "" :
+      ` · 最新 ${q && q.price != null ? q.price.toFixed(2) : "—"}（${q && q.chg != null ? fmt(q.chg) : "—"}）`;
+    return `
     <div class="wcard">
       <div class="top"><span class="nm">${r.a.name}</span><span class="code">${r.a.code}</span></div>
-      <div class="meta">${r.a.phase} · 评分 ${r.total.toFixed(1)} · 预估 +${(r.expLow * 100).toFixed(0)}%~+${(r.expHigh * 100).toFixed(0)}%</div>
-    </div>`).join("");
+      <div class="meta">${r.a.phase} · 评分 ${r.total.toFixed(1)} · 预估 +${(r.expLow * 100).toFixed(0)}%~+${(r.expHigh * 100).toFixed(0)}%${liveTxt}</div>
+    </div>`;
+  }).join("");
 }
 
 /* ---------- 导出 ---------- */
@@ -2856,10 +4060,12 @@ function realizedMTM(r) {
 
 async function runBacktest() {
   if (state.running) return;
-  const asof = $("btDate").value;
+  const from = $("btDate").value;
+  const to = $("btDateEnd").value;
   const today = new Date().toISOString().slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(asof)) { setBt(0, "请先选择复盘截止日"); return; }
-  if (asof >= today) { setBt(0, "复盘截止日必须早于今天"); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to)) { setBt(0, "请先选择复盘起止日"); return; }
+  if (from > to) { setBt(0, "复盘起始日不能晚于结束日"); return; }
+  if (to >= today) { setBt(0, "复盘结束日必须早于今天"); return; }
 
   state.running = true; state.cancelled = false;
   $("btRun").disabled = true; $("run").disabled = true; $("stop").disabled = false;
@@ -2867,25 +4073,38 @@ async function runBacktest() {
   $("btActions").style.display = "none";
   const started = Date.now();
   try {
-    const days = (Date.parse(today) - Date.parse(asof)) / 864e5;
-    const need = Math.round(clip(240 + days * 0.72, 340, 900));
+    const days = (Date.parse(today) - Date.parse(from)) / 864e5;
+    const need = Math.round(clip(240 + days * 0.72, 340, 1200));
     const fullLmt = Math.max(need, 340);
     setBt(2, `获取指数（${need} 根）与全市场快照 …`);
     const [uni, idxAll] = await Promise.all([fetchUniverse("获取快照"), fetchIndexBars(need)]);
     const targetDate = idxAll.length ? idxAll[idxAll.length - 1].d : today;
-    const idxBars = idxAll.filter((b) => b.d <= asof);
-    if (idxBars.length < 90) throw new Error("该日期的历史数据不足，请选择近两年的日期");
-    const idxCloses = idxBars.map((b) => b.c);
-    const idxLast = idxCloses[idxCloses.length - 1];
-    const idxRet20 = idxLast / idxCloses[idxCloses.length - 21] - 1;
-    const idxRet60 = idxLast / idxCloses[idxCloses.length - 61] - 1;
-    const idxMa20 = mean(idxCloses.slice(-20));
-    const idxMa60 = mean(idxCloses.slice(-60));
-    const r20 = [];
-    for (let i = idxCloses.length - 20; i < idxCloses.length; i++) r20.push(idxCloses[i] / idxCloses[i - 1] - 1);
-    const m20 = mean(r20);
-    const vol20 = Math.sqrt(r20.reduce((s, v) => s + (v - m20) ** 2, 0) / (r20.length - 1)) * Math.sqrt(252);
-    const asofBar = idxBars[idxBars.length - 1].d;
+    // 区间内每个交易日都要单独复盘
+    const dayIdx = [];
+    for (let i = 0; i < idxAll.length; i++) if (idxAll[i].d >= from && idxAll[i].d <= to) dayIdx.push(i);
+    // 区间内无交易日（如只选了周末）：回落到结束日之前最近的一个交易日
+    if (!dayIdx.length) {
+      const e = upperBoundByDate(idxAll, to);
+      if (e > 0) dayIdx.push(e - 1);
+      else throw new Error("所选区间内没有交易日，请检查日期");
+    }
+    if (dayIdx.length > 30) throw new Error(`一次最多复盘 30 个交易日（当前区间 ${dayIdx.length} 个），请缩小日期范围`);
+    const dayCtx = dayIdx.map((i) => {
+      const closes = idxAll.slice(0, i + 1).map((b) => b.c);
+      const n = closes.length;
+      if (n < 90) throw new Error("区间起始日的指数历史不足，请把起始日往后调");
+      const r20 = [];
+      for (let k = n - 20; k < n; k++) r20.push(closes[k] / closes[k - 1] - 1);
+      const m20 = mean(r20);
+      return {
+        asof: idxAll[i].d, asofBar: idxAll[i].d,
+        ret20: closes[n - 1] / closes[n - 21] - 1,
+        ret60: closes[n - 1] / closes[n - 61] - 1,
+        vol20: Math.sqrt(r20.reduce((s, v) => s + (v - m20) ** 2, 0) / (r20.length - 1)) * Math.sqrt(252),
+        ma20: mean(closes.slice(n - 20)), ma60: mean(closes.slice(n - 60)),
+        idxClose: closes[n - 1],
+      };
+    });
 
     let cands = [];
     for (const r of uni.rows) {
@@ -2906,211 +4125,271 @@ async function runBacktest() {
     if (limit) { cands.sort((a, b) => b.amount - a.amount); cands = cands.slice(0, limit); }
     if (!cands.length) throw new Error("预过滤后无候选股票");
 
-    const analyses = [];
-    const barsKeep = new Map();
-    let done = 0, failed = 0, btHits = 0, btIncOk = 0, btFullOk = 0, btFilledRoots = 0, lastPaint = 0;
-    const btFailed = [];
-    const kstats = newKlineStats();
-    const btCacheOpts = {
-      targetDate, fullLmt, stats: kstats,
-      covers: (bs) => {
-        const cut = upperBoundByDate(bs, asof);
-        return cut >= 205 && cut < bs.length;
-      },
-      needFull: (bs) => upperBoundByDate(bs, asof) < 205,
-    };
-
-    function btAnalyze(m, bars) {
-      // 回测聚焦成长/创新方向，传统行业不参与规则调校
-      if (isLegacyIndustry(m.industry)) return;
-      const cut = upperBoundByDate(bars, asof);
-      if (cut < 200) return;
-      const up = bars.slice(0, cut);
-      const lastBar = up[cut - 1];
-      const price = lastBar.c;
-      const prev = cut > 1 ? up[cut - 2].c : price;
-      const shares = m.price > 0 && m.mcap > 0 ? m.mcap / m.price : 0;
-      if (!(price > 0) || !(shares > 0)) return;
-      const mcap = shares * price;
-      const amount = lastBar.v * 100 * price;
-      const turnover = (lastBar.v * 100 / shares) * 100;
-      if (price < CFG.MIN_PRICE || price > CFG.MAX_PRICE) return;
-      if (mcap < CFG.MIN_MCAP || mcap > CFG.MAX_MCAP) return;
-      if (amount < CFG.MIN_AMOUNT) return;
-      if (turnover < CFG.MIN_TURNOVER || turnover > CFG.MAX_TURNOVER) return;
-      const scale = m.price > 0 ? price / m.price : 1;
-      const a = analyzeStock({
-        code: m.code, name: m.name, industry: m.industry, changePct: price / prev - 1,
-        pe: m.pe > 0 ? m.pe * scale : -1, pb: m.pb > 0 ? m.pb * scale : 0,
-        marketCap: mcap, amount, turnover,
-        revGrowth: m.revGrowth, profitGrowth: m.profitGrowth, roe: m.roe,
-        grossMargin: m.grossMargin, debtRatio: m.debtRatio,
-      }, up, idxRet20, idxRet60);
-      if (!a) return;
-      analyses.push(a);
-      if (isTargetPhase(a)) barsKeep.set(a.code, bars);
-    }
-
-    const CHUNK = 400;
-    for (let ci = 0; ci < cands.length; ci += CHUNK) {
-      if (state.cancelled) break;
-      const part = cands.slice(ci, ci + CHUNK);
-      const cmap = await cache.getMany(part.map((m) => m.code));
-      const puts = [];
-      // V3.18：复盘并发与主扫描对齐 12
-      await mapLimit(part, 12, async (m) => {
-        const loaded = await loadKlineVerified(m.code, cmap.get(m.code), {
-          ...btCacheOpts, timeout: 15000,
-        });
-        if (!loaded.bars) { failed++; btFailed.push(m); return; }
-        if (loaded.from === "cache") btHits++;
-        else if (loaded.from === "incremental") { btIncOk++; btFilledRoots += loaded.filled || 0; }
-        else btFullOk++;
-        if (loaded.changed) puts.push(loaded.rec);
-        btAnalyze(m, loaded.bars);
-      }, () => {
-        done++;
-        const now = Date.now();
-        if (now - lastPaint > 120) {
-          lastPaint = now;
-          setBt(10 + (done / cands.length) * 70,
-            `计算 ${done}/${cands.length}（命中 ${btHits}，增量 ${btIncOk}，全量重建 ${btFullOk}，补缺 ${btFilledRoots} 根，失败 ${failed}）`);
-        }
-      });
-      if (puts.length) await cache.putMany(puts);
-    }
-    // V3.12：失败队列二次补拉（腾讯优先、2 并发），避免网络抖动造成大面积缺失
-    if (!state.cancelled && btFailed.length) {
-      const rl = btFailed.slice(0, 800);
-      const retryMap = await cache.getMany(rl.map((m) => m.code));
-      const puts = [];
-      let rf = 0;
-      await mapLimit(rl, 2, async (m) => {
-        const loaded = await loadKlineVerified(m.code, retryMap.get(m.code), {
-          ...btCacheOpts, timeout: 20000, forceFull: true, forceTencent: true,
-        });
-        if (loaded.bars) {
-          if (loaded.changed) puts.push(loaded.rec);
-          btAnalyze(m, loaded.bars);
-          failed = Math.max(0, failed - 1);
-        }
-        rf++;
-        if (rf % 20 === 0) setBt(80 + (rf / rl.length) * 3, `补拉 ${rf}/${rl.length}`);
-      });
-      if (puts.length) await cache.putMany(puts);
-    }
-    if (state.cancelled) throw new Error("已取消");
-
-    setBt(84, `判定环境并选股（已分析 ${analyses.length} 只）…`);
-    let above = 0;
-    for (const a of analyses) if (a.price > a.ma20) above++;
-    const breadth = analyses.length ? above / analyses.length : 0;
-    const regime = assessRegime({
-      breadth, ret20: idxRet20, ret60: idxRet60, vol20,
-      above20: idxLast > idxMa20, above60: idxLast > idxMa60,
-    });
-    const rank = { S: 0, A: 1, B: 2, C: 3 };
-    const scored = analyses
-      .filter(isTargetPhase)
-      .map(scoreStock)
-      .sort((x, y) => (rank[x.gradeCode] - rank[y.gradeCode]) || (y.certainty - x.certainty) || (y.total - x.total));
-    const picked = selectV3(scored, regime);
-    const pickedCodes = new Set(picked.map((r) => r.a.code));
-    const watch = watchlistV3(scored, regime, 8).filter((r) => !pickedCodes.has(r.a.code)).slice(0, 5);
-
-    const bench = evalForward(idxAll, asof, null);
     const hKey = $("btHorizon").value;
     const hMap = { "1M": "r1", "2M": "r2", "3M": "r3" };
     const hv = hMap[hKey];
-    const rows = picked.map((r) => {
-      const ev = evalForward(barsKeep.get(r.a.code) || [], asof, r) || {};
-      const excess = ev[hv] != null && bench && bench[hv] != null ? ev[hv] - bench[hv] : null;
-      return {
-        code: r.a.code, name: r.a.name, phase: r.a.phase, grade: r.grade, gradeCode: r.gradeCode,
-        score: +r.total.toFixed(1), entry: ev.entry != null ? +ev.entry.toFixed(2) : null,
-        r1: ev.r1, r2: ev.r2, r3: ev.r3, realized: ev.realized, excess, maxDD: ev.maxDD,
-        stopHit: !!ev.stopHit, trailHit: !!ev.trailHit,
-        stop: +r.invalidation.toFixed(2), trailPct: r.trailPct, trailActivate: r.trailActivate,
-        peakRet: ev.peakRet, exitReason: ev.exitReason || null,
-        expectedTop: +r.targetPrice.toFixed(2),
+    const results = [];
+
+    for (let di = 0; di < dayCtx.length; di++) {
+      if (state.cancelled) throw new Error("已取消");
+      const dc = dayCtx[di];
+      const asof = dc.asof;
+      const multi = dayCtx.length > 1;
+      const tag = multi ? `${di + 1}/${dayCtx.length} ${asof}` : asof;
+      const pBase = 2 + (di / dayCtx.length) * 82;
+      const pSpan = 82 / dayCtx.length;
+
+      const analyses = [];
+      const barsKeep = new Map();
+      let done = 0, failed = 0, btHits = 0, btIncOk = 0, btFullOk = 0, btFilledRoots = 0, lastPaint = 0;
+      const btFailed = [];
+      const kstats = newKlineStats();
+      const btCacheOpts = {
+        targetDate, fullLmt, stats: kstats,
+        covers: (bs) => {
+          const cut = upperBoundByDate(bs, asof);
+          return cut >= 205 && cut < bs.length;
+        },
+        needFull: (bs) => upperBoundByDate(bs, asof) < 205,
       };
-    });
 
-    const fwdByCode = new Map();
-    for (const r of scored) {
-      const ev = evalForward(barsKeep.get(r.a.code) || [], asof, null);
-      if (ev && ev[hv] != null) fwdByCode.set(r.a.code, ev[hv]);
-    }
-    const icXs = [], icYs = [];
-    for (const r of scored) {
-      const y = fwdByCode.get(r.a.code);
-      if (y == null) continue;
-      icXs.push(computeV2Score(r, regime));
-      icYs.push(y);
-    }
-    const ic = spearman(icXs, icYs);
-    const vals = rows.map((x) => x[hv]).filter((v) => v != null);
-    const realizedVals = rows.map(realizedMTM).filter((v) => v != null);
-    const excesses = rows.map((x) => x.excess).filter((v) => v != null);
-    const dds = rows.map((x) => x.maxDD).filter((v) => v != null);
-    const stats = {
-      n: rows.length,
-      avg: vals.length ? mean(vals) : null,
-      avgRealized: realizedVals.length ? mean(realizedVals) : null,
-      win: vals.length ? vals.filter((v) => v > 0).length / vals.length : null,
-      winRealized: realizedVals.length ? realizedVals.filter((v) => v > 0).length / realizedVals.length : null,
-      excess: excesses.length ? mean(excesses) : null,
-      maxDD: dds.length ? mean(dds) : null,
-      stopRate: rows.length ? rows.filter((x) => x.stopHit).length / rows.length : null,
-      trailRate: rows.length ? rows.filter((x) => x.trailHit).length / rows.length : null,
-      bench: bench ? bench[hv] : null,
-      ic,
-      icN: icXs.length,
-      horizon: hKey,
-    };
-    state.bt = {
-      type: "v3-backtest", asof, asofBar, dataDate: today, scope: scope, need,
-      // ddVersion=2：最大回撤改为“最高价→之后最低价”的 peak-to-trough 口径
-      ddVersion: 2,
-      regime: regime.code, regimeLabel: regime.label, breadth,
-      // V3.6：把环境判定的完整输入一并归档，0 只入选时无需重跑即可复现判定
-      ctx: {
-        breadth: +breadth.toFixed(4),
-        ret20: +idxRet20.toFixed(4), ret60: +idxRet60.toFixed(4),
-        vol20: +vol20.toFixed(4),
-        above20: idxLast > idxMa20, above60: idxLast > idxMa60,
-        idxClose: +idxLast.toFixed(2), ma20: +idxMa20.toFixed(2), ma60: +idxMa60.toFixed(2),
-        // 基准身份：不记下来就无法事后判断“底部反攻/风险规避”到底是哪条指数给的结论
-        idxName: indexActive.name, idxCode: indexActive.code,
-      },
-      analyzed: analyses.length, scored: scored.length, failed,
-      klineCache: snapshotKlineStats(kstats),
-      rows, watch: watch.map((r) => {
+      const btAnalyze = (m, bars) => {
+        // 回测聚焦成长/创新方向，传统行业不参与规则调校
+        if (isLegacyIndustry(m.industry)) return;
+        const cut = upperBoundByDate(bars, asof);
+        if (cut < 200) return;
+        const up = bars.slice(0, cut);
+        const lastBar = up[cut - 1];
+        const price = lastBar.c;
+        const prev = cut > 1 ? up[cut - 2].c : price;
+        const shares = m.price > 0 && m.mcap > 0 ? m.mcap / m.price : 0;
+        if (!(price > 0) || !(shares > 0)) return;
+        const mcap = shares * price;
+        const amount = lastBar.v * 100 * price;
+        const turnover = (lastBar.v * 100 / shares) * 100;
+        if (price < CFG.MIN_PRICE || price > CFG.MAX_PRICE) return;
+        if (mcap < CFG.MIN_MCAP || mcap > CFG.MAX_MCAP) return;
+        if (amount < CFG.MIN_AMOUNT) return;
+        if (turnover < CFG.MIN_TURNOVER || turnover > CFG.MAX_TURNOVER) return;
+        const scale = m.price > 0 ? price / m.price : 1;
+        const a = analyzeStock({
+          code: m.code, name: m.name, industry: m.industry, changePct: price / prev - 1,
+          pe: m.pe > 0 ? m.pe * scale : -1, pb: m.pb > 0 ? m.pb * scale : 0,
+          marketCap: mcap, amount, turnover,
+          revGrowth: m.revGrowth, profitGrowth: m.profitGrowth, roe: m.roe,
+          grossMargin: m.grossMargin, debtRatio: m.debtRatio,
+        }, up, dc.ret20, dc.ret60);
+        if (!a) return;
+        analyses.push(a);
+        if (isTargetPhase(a)) barsKeep.set(a.code, bars);
+      };
+
+      const CHUNK = 400;
+      for (let ci = 0; ci < cands.length; ci += CHUNK) {
+        if (state.cancelled) break;
+        const part = cands.slice(ci, ci + CHUNK);
+        const cmap = await cache.getMany(part.map((m) => m.code));
+        const puts = [];
+        await mapLimit(part, 12, async (m) => {
+          const loaded = await loadKlineVerified(m.code, cmap.get(m.code), {
+            ...btCacheOpts, timeout: 15000,
+          });
+          if (!loaded.bars) { failed++; btFailed.push(m); return; }
+          if (loaded.from === "cache") btHits++;
+          else if (loaded.from === "incremental") { btIncOk++; btFilledRoots += loaded.filled || 0; }
+          else btFullOk++;
+          if (loaded.changed) puts.push(loaded.rec);
+          btAnalyze(m, loaded.bars);
+        }, () => {
+          done++;
+          const now = Date.now();
+          if (now - lastPaint > 120) {
+            lastPaint = now;
+            setBt(pBase + (done / cands.length) * pSpan * 0.86,
+              `${multi ? tag + " " : ""}计算 ${done}/${cands.length}（命中 ${btHits}，增量 ${btIncOk}，全量重建 ${btFullOk}，补缺 ${btFilledRoots} 根，失败 ${failed}）`);
+          }
+        });
+        if (puts.length) await cache.putMany(puts);
+      }
+      // 失败队列二次补拉（腾讯优先、2 并发），避免网络抖动造成大面积缺失
+      if (!state.cancelled && btFailed.length) {
+        const rl = btFailed.slice(0, 800);
+        const retryMap = await cache.getMany(rl.map((m) => m.code));
+        const puts = [];
+        let rf = 0;
+        await mapLimit(rl, 2, async (m) => {
+          const loaded = await loadKlineVerified(m.code, retryMap.get(m.code), {
+            ...btCacheOpts, timeout: 20000, forceFull: true, forceTencent: true,
+          });
+          if (loaded.bars) {
+            if (loaded.changed) puts.push(loaded.rec);
+            btAnalyze(m, loaded.bars);
+            failed = Math.max(0, failed - 1);
+          }
+          rf++;
+          if (rf % 20 === 0) setBt(pBase + pSpan * (0.86 + 0.04 * (rf / rl.length)), `${multi ? tag + " " : ""}补拉 ${rf}/${rl.length}`);
+        });
+        if (puts.length) await cache.putMany(puts);
+      }
+      if (state.cancelled) throw new Error("已取消");
+
+      setBt(pBase + pSpan * 0.92, `${multi ? tag + " " : ""}判定环境并选股（已分析 ${analyses.length} 只）…`);
+      let above = 0;
+      for (const a of analyses) if (a.price > a.ma20) above++;
+      const breadth = analyses.length ? above / analyses.length : 0;
+      const regime = assessRegime({
+        breadth, ret20: dc.ret20, ret60: dc.ret60, vol20: dc.vol20,
+        above20: dc.idxClose > dc.ma20, above60: dc.idxClose > dc.ma60,
+      });
+      const rank = { S: 0, A: 1, B: 2, C: 3 };
+      const scored = analyses
+        .filter(isTargetPhase)
+        .map(scoreStock)
+        .sort((x, y) => (rank[x.gradeCode] - rank[y.gradeCode]) || (y.certainty - x.certainty) || (y.total - x.total));
+      const picked = selectV3(scored, regime);
+      const pickedCodes = new Set(picked.map((r) => r.a.code));
+      const watch = watchlistV3(scored, regime, 8).filter((r) => !pickedCodes.has(r.a.code)).slice(0, 5);
+
+      const bench = evalForward(idxAll, asof, null);
+      const rows = picked.map((r) => {
         const ev = evalForward(barsKeep.get(r.a.code) || [], asof, r) || {};
+        const excess = ev[hv] != null && bench && bench[hv] != null ? ev[hv] - bench[hv] : null;
         return {
-          code: r.a.code, name: r.a.name, score: +r.total.toFixed(1), phase: r.a.phase,
-          // V3.6：观察名单附过滤诊断，定位“高评分却未入选”的卡点
-          distMa20: +(r.a.distMa20 || 0).toFixed(3), ret20: +(r.a.ret20 || 0).toFixed(3),
-          rsi: +(r.a.rsi || 0).toFixed(1), roe: r.a.roe, profitGrowth: r.a.profitGrowth,
-          // V3.15：记录赔率与执行收益，才能公平评估“漏选”的真实成本
-          rr: +r.riskReward.toFixed(2),
-          r1: ev.r1, r2: ev.r2, r3: ev.r3, realized: ev.realized, maxDD: ev.maxDD,
+          code: r.a.code, name: r.a.name, phase: r.a.phase, grade: r.grade, gradeCode: r.gradeCode,
+          score: +r.total.toFixed(1), entry: ev.entry != null ? +ev.entry.toFixed(2) : null,
+          r1: ev.r1, r2: ev.r2, r3: ev.r3, realized: ev.realized, excess, maxDD: ev.maxDD,
           stopHit: !!ev.stopHit, trailHit: !!ev.trailHit,
-          reject: filterReason(r, regime),
+          stop: +r.invalidation.toFixed(2), trailPct: r.trailPct, trailActivate: r.trailActivate,
+          peakRet: ev.peakRet, exitReason: ev.exitReason || null,
+          expectedTop: +r.targetPrice.toFixed(2),
         };
-      }),
-      stats, elapsed: (Date.now() - started) / 1000,
-    };
+      });
 
-    renderBacktest(state.bt);
-    saveBtHistory(state.bt);
-    setBt(100, `完成：${asof} 选股 ${rows.length} 只，${hKey} 平均 ${fmt(stats.avg)}（基准 ${fmt(stats.bench)}），IC ${ic == null ? "—" : ic.toFixed(2)}`);
+      const fwdByCode = new Map();
+      for (const r of scored) {
+        const ev = evalForward(barsKeep.get(r.a.code) || [], asof, null);
+        if (ev && ev[hv] != null) fwdByCode.set(r.a.code, ev[hv]);
+      }
+      const icXs = [], icYs = [];
+      for (const r of scored) {
+        const y = fwdByCode.get(r.a.code);
+        if (y == null) continue;
+        icXs.push(computeV2Score(r, regime));
+        icYs.push(y);
+      }
+      const ic = spearman(icXs, icYs);
+      const vals = rows.map((x) => x[hv]).filter((v) => v != null);
+      const realizedVals = rows.map(realizedMTM).filter((v) => v != null);
+      const excesses = rows.map((x) => x.excess).filter((v) => v != null);
+      const dds = rows.map((x) => x.maxDD).filter((v) => v != null);
+      const stats = {
+        n: rows.length,
+        avg: vals.length ? mean(vals) : null,
+        avgRealized: realizedVals.length ? mean(realizedVals) : null,
+        win: vals.length ? vals.filter((v) => v > 0).length / vals.length : null,
+        winRealized: realizedVals.length ? realizedVals.filter((v) => v > 0).length / realizedVals.length : null,
+        excess: excesses.length ? mean(excesses) : null,
+        maxDD: dds.length ? mean(dds) : null,
+        stopRate: rows.length ? rows.filter((x) => x.stopHit).length / rows.length : null,
+        trailRate: rows.length ? rows.filter((x) => x.trailHit).length / rows.length : null,
+        bench: bench ? bench[hv] : null,
+        ic,
+        icN: icXs.length,
+        horizon: hKey,
+      };
+      const bt = {
+        type: "v3-backtest", asof, asofBar: dc.asofBar, dataDate: today, scope: scope, need,
+        // ddVersion=2：最大回撤改为“最高价→之后最低价”的 peak-to-trough 口径
+        ddVersion: 2,
+        regime: regime.code, regimeLabel: regime.label, breadth,
+        ctx: {
+          breadth: +breadth.toFixed(4),
+          ret20: +dc.ret20.toFixed(4), ret60: +dc.ret60.toFixed(4),
+          vol20: +dc.vol20.toFixed(4),
+          above20: dc.idxClose > dc.ma20, above60: dc.idxClose > dc.ma60,
+          idxClose: +dc.idxClose.toFixed(2), ma20: +dc.ma20.toFixed(2), ma60: +dc.ma60.toFixed(2),
+          idxName: indexActive.name, idxCode: indexActive.code,
+        },
+        analyzed: analyses.length, scored: scored.length, failed,
+        klineCache: snapshotKlineStats(kstats),
+        rows, watch: watch.map((r) => {
+          const ev = evalForward(barsKeep.get(r.a.code) || [], asof, r) || {};
+          return {
+            code: r.a.code, name: r.a.name, score: +r.total.toFixed(1), phase: r.a.phase,
+            distMa20: +(r.a.distMa20 || 0).toFixed(3), ret20: +(r.a.ret20 || 0).toFixed(3),
+            rsi: +(r.a.rsi || 0).toFixed(1), roe: r.a.roe, profitGrowth: r.a.profitGrowth,
+            rr: +r.riskReward.toFixed(2),
+            r1: ev.r1, r2: ev.r2, r3: ev.r3, realized: ev.realized, maxDD: ev.maxDD,
+            stopHit: !!ev.stopHit, trailHit: !!ev.trailHit,
+            reject: filterReason(r, regime),
+          };
+        }),
+        stats, elapsed: (Date.now() - started) / 1000,
+      };
+      results.push(bt);
+      saveBtHistory(bt);
+      if (multi) setBt(pBase + pSpan, `${tag} 完成：选股 ${rows.length} 只，继续下一个交易日 …`);
+    }
+
+    if (!results.length) throw new Error("已取消");
+    if (results.length === 1) {
+      const b = results[0];
+      state.bt = b;
+      renderBacktest(b);
+      setBt(100, `完成：${b.asof} 选股 ${b.stats.n} 只，${hKey} 平均 ${fmt(b.stats.avg)}（基准 ${fmt(b.stats.bench)}），IC ${b.stats.ic == null ? "—" : b.stats.ic.toFixed(2)}`);
+    } else {
+      state.bt = null;
+      renderBacktestRange(results, hKey);
+      setBt(100, `完成：${results[0].asof} ~ ${results[results.length - 1].asof} 共 ${results.length} 个交易日，已逐日存入复盘历史`);
+    }
   } catch (e) {
     setBt(0, e.message === "已取消" ? "已取消本次复盘" : "复盘失败：" + e.message);
   } finally {
     state.running = false;
     $("btRun").disabled = false; $("run").disabled = false; $("stop").disabled = true;
   }
+}
+
+// 区间复盘汇总：逐日结果按“日期等权”汇总，单日明细可双击复盘历史回放
+function renderBacktestRange(list, hKey) {
+  const card = (v, label, c) => `<div class="kpi"><b class="${c || ""}">${v}</b><span>${label}</span></div>`;
+  const statVals = (k) => list.map((b) => (b.stats || {})[k]).filter((v) => v != null);
+  const eq = (arr) => (arr.length ? mean(arr) : null);
+  const eqReal = eq(statVals("avgRealized"));
+  const eqRaw = eq(statVals("avg"));
+  const eqBench = eq(statVals("bench"));
+  const eqExcess = eq(statVals("excess"));
+  const eqIC = eq(statVals("ic"));
+  const totalN = list.reduce((s, b) => s + ((b.stats && b.stats.n) || 0), 0);
+  $("btSummary").innerHTML = `<div class="kpis" style="margin-bottom:12px">
+    ${card(list.length + " 个", "复盘交易日")}
+    ${card(totalN + " 只", "入选合计")}
+    ${card(eqReal == null ? "—" : fmt(eqReal), "日期等权执行收益", cls(eqReal))}
+    ${card(eqRaw == null ? "—" : fmt(eqRaw), `日期等权 ${hKey} 到期`, cls(eqRaw))}
+    ${card(eqBench == null ? "—" : fmt(eqBench), "日期等权基准", cls(eqBench))}
+    ${card(eqExcess == null ? "—" : fmt(eqExcess), "日期等权超额", cls(eqExcess))}
+    ${card(eqIC == null ? "—" : eqIC.toFixed(2), "平均 IC")}
+  </div><div class="bt-note">区间复盘按<b>每个交易日独立选股、独立计算后续收益</b>；「日期等权」是先算每日均值再对交易日取平均，避免入选多的日子权重过大。双击下方「复盘历史」任一行可回放当日明细。</div>`;
+  const rows = list.map((b) => {
+    const s = b.stats || {};
+    return `<tr>
+      <td class="l code">${b.asofBar || b.asof}</td>
+      <td class="l muted">${b.regimeLabel || "—"}</td>
+      <td>${s.n == null ? "—" : s.n}</td>
+      <td class="${cls(s.avg)}">${fmt(s.avg)}</td>
+      <td class="${cls(s.avgRealized)}">${fmt(s.avgRealized)}</td>
+      <td class="${cls(s.bench)}">${fmt(s.bench)}</td>
+      <td class="${cls(s.excess)}">${fmt(s.excess)}</td>
+      <td>${s.winRealized == null ? "—" : (s.winRealized * 100).toFixed(0) + "%"}</td>
+      <td>${s.ic == null ? "—" : s.ic.toFixed(2)}</td>
+    </tr>`;
+  }).join("");
+  $("btBody").innerHTML = `<table><thead><tr>
+    <th class="l">截止日</th><th class="l">环境</th><th>入选</th><th>${hKey} 到期</th><th>执行收益</th>
+    <th>基准</th><th>超额</th><th>执行胜率</th><th>IC</th>
+  </tr></thead><tbody>${rows}</tbody></table>`;
+  $("btPill").textContent = `${list[0].asof} ~ ${list[list.length - 1].asof} · ${list.length} 个交易日 · 逐日复盘`;
+  $("btActions").style.display = "none";
 }
 
 function renderBacktest(b) {
@@ -3411,11 +4690,126 @@ function replayHistory(idx) {
   };
   state.bt = Array.isArray(h.rows) ? b : null;
   $("btDate").value = h.asof;
+  $("btDateEnd").value = h.asof;
   if (h.horizon) $("btHorizon").value = h.horizon;
   renderBacktest(b);
   $("btPill").textContent += " · 历史回放";
   $("btCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+/* ---------- 选股记录（本机保存） ---------- */
+const SCAN_KEY = "v3scan_history";
+let scanCache = null;
+function loadScanHist() {
+  if (scanCache) return scanCache;
+  try { scanCache = JSON.parse(localStorage.getItem(SCAN_KEY) || "[]"); } catch (e) { scanCache = []; }
+  return scanCache;
+}
+function saveScanHist(list) {
+  scanCache = list.slice(-20);
+  try { localStorage.setItem(SCAN_KEY, JSON.stringify(scanCache)); } catch (e) { /* 忽略 */ }
+}
+function saveScanRecord(rec) {
+  const hist = loadScanHist().filter((x) => x.asof !== rec.asof);
+  hist.push(rec);
+  hist.sort((x, y) => (x.asof < y.asof ? 1 : -1));
+  saveScanHist(hist);
+  renderScanHistory();
+}
+function renderScanHistory() {
+  const hist = loadScanHist();
+  const card = $("scanHistoryCard");
+  card.style.display = hist.length ? "block" : "none";
+  if (!hist.length) return;
+  const rows = hist.map((h, i) => `<tr data-i="${i}" title="双击回放这次选股结果">
+    <td class="l code">${h.asof}</td>
+    <td class="l muted">${(h.regimeLabel || "—") + (h.scope === "preview" ? " · 预览" : "")}</td>
+    <td>${h.n == null ? "—" : h.n}</td>
+    <td>${h.watchN == null ? "—" : h.watchN}</td>
+    <td>${h.avgRR == null ? "—" : h.avgRR.toFixed(2)}</td>
+    <td>${h.breadth == null ? "—" : pctS(h.breadth, 1)}</td>
+    <td>${h.elapsed == null ? "—" : h.elapsed.toFixed(1) + "s"}</td>
+    <td><button class="hbtn" data-del="${h.asof}">删除</button></td>
+  </tr>`).join("");
+  $("scanHistoryBody").innerHTML = `<table><thead><tr>
+    <th class="l">数据日</th><th class="l">环境</th><th>入选</th><th>观察</th>
+    <th title="入选标的的保守空间 / 止损幅度">平均盈亏比</th><th>市场广度</th><th>用时</th><th></th>
+  </tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// 双击选股记录：回放当次市场环境、推荐标的与观察名单
+let replaySeq = 0;
+function replayScan(idx) {
+  const h = loadScanHist()[idx];
+  if (!h) return;
+  state.picked = h.picked || [];
+  state.watch = h.watch || [];
+  state.stats = h.stats || null;
+  state.dataDate = h.asof;
+  const regime = h.regime || { code: h.regimeCode || "offensive", label: h.regimeLabel || "—", maxPositions: 1 };
+  const st = h.stats || { dataDate: h.asof, analyzed: null, covered: 0, prefiltered: 0, scoped: h.scope === "preview", indexClose: 0 };
+  // 先按「待获取」状态渲染，再异步补齐最新价与涨跌幅
+  const liveMap = new Map();
+  renderRegime(regime, st);
+  renderResults(state.picked, state.watch, regime, st, liveMap);
+  $("notePill").textContent += " · 历史记录";
+  $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  hydrateReplayQuotes(++replaySeq, h, regime, st, liveMap)
+    .catch((e) => console.warn("[replay] 获取最新价失败：", e));
+}
+
+// 回放时抓取最新收盘价，计算相对买入价（选股当日收盘）的涨跌幅
+async function hydrateReplayQuotes(seq, h, regime, st, liveMap) {
+  const rows = [...(h.picked || []), ...(h.watch || [])];
+  const entry = new Map();
+  rows.forEach((r) => { if (r && r.a) entry.set(r.a.code, r.a.price); });
+  const codes = Array.from(entry.keys());
+  if (!codes.length) return;
+  if (state.running) { $("notePill").textContent += " · 扫描进行中，未获取最新价"; return; }
+  $("notePill").textContent = `${regime.label} · 数据日 ${st.dataDate} · 历史记录 · 正在获取最新价 …`;
+  let quoteDate = "";
+  try {
+    const cmap = await cache.getMany(codes);
+    const puts = [];
+    await mapLimit(codes, 4, async (code) => {
+      let price = null, day = "";
+      try {
+        const loaded = await loadKlineVerified(code, cmap.get(code), {
+          targetDate: cnNow().date, fullLmt: 340, timeout: 15000,
+        });
+        if (loaded.changed && loaded.rec) puts.push(loaded.rec);
+        const bars = loaded.bars;
+        if (bars && bars.length) {
+          const last = bars[bars.length - 1];
+          price = last.c; day = last.d;
+        } else if (loaded.rec && Array.isArray(loaded.rec.c) && loaded.rec.c.length) {
+          const i = loaded.rec.c.length - 1;
+          price = loaded.rec.c[i]; day = loaded.rec.dt ? loaded.rec.dt[i] : "";
+        }
+      } catch (e) { /* 单只失败不影响其他 */ }
+      if (price == null) {
+        // 网络失败时用本地缓存最后一根收盘兜底
+        const crec = cmap.get(code);
+        if (crec && Array.isArray(crec.c) && crec.c.length) {
+          const i = crec.c.length - 1;
+          price = crec.c[i]; day = crec.dt ? crec.dt[i] : "";
+        }
+      }
+      if (price == null) return;
+      if (day && (!quoteDate || day > quoteDate)) quoteDate = day;
+      const base = entry.get(code);
+      liveMap.set(code, { price, chg: base ? price / base - 1 : null, date: day });
+    });
+    if (puts.length) await cache.putMany(puts);
+  } finally {
+    // 期间若切换了回放或重跑了扫描，丢弃本次结果
+    if (seq !== replaySeq || state.picked !== (h.picked || [])) return;
+    liveMap.quoteDate = quoteDate;
+    renderResults(state.picked, state.watch, regime, st, liveMap);
+    $("notePill").textContent += " · 历史记录";
+  }
+}
+
 
 async function exportBtJson() {
   if (!state.bt) { setBt(0, "请先运行复盘，再导出复盘 JSON"); toast("请先运行复盘，再导出复盘 JSON", true); return; }
@@ -3625,19 +5019,42 @@ $("btHistoryBody").addEventListener("dblclick", (e) => {
   if (!tr) return;
   replayHistory(+tr.getAttribute("data-i"));
 });
+$("scanClearHistory").addEventListener("click", () => {
+  saveScanHist([]);
+  renderScanHistory();
+  toast("选股记录已清空");
+});
+$("scanHistoryBody").addEventListener("click", (e) => {
+  const asof = e.target && e.target.getAttribute && e.target.getAttribute("data-del");
+  if (!asof) return;
+  saveScanHist(loadScanHist().filter((x) => x.asof !== asof));
+  renderScanHistory();
+});
+$("scanHistoryBody").addEventListener("dblclick", (e) => {
+  if (e.target && e.target.getAttribute && e.target.getAttribute("data-del")) return;
+  const tr = e.target && e.target.closest ? e.target.closest("tr[data-i]") : null;
+  if (!tr) return;
+  replayScan(+tr.getAttribute("data-i"));
+});
 (function initBacktest() {
   const now = Date.now();
   const maxDate = new Date(now - 35 * 864e5).toISOString().slice(0, 10);
   $("btDate").max = maxDate;
+  $("btDateEnd").max = maxDate;
   if (!$("btDate").value) {
     // 默认取当前日期；若晚于最大复盘日（需留有向前验证的行情），则回落到最大可用日
     const today = new Date(now).toISOString().slice(0, 10);
     $("btDate").value = today <= maxDate ? today : maxDate;
   }
+  if (!$("btDateEnd").value) $("btDateEnd").value = $("btDate").value;
   renderHistory();
+  renderScanHistory();
   dataReady().then(() => { renderHistory(); backfillHistory(); });
-  setBt(0, "选择历史日期后点击「开始复盘」，将按 V3.20 规则选股并用之后真实行情验证");
+  setBt(0, "选择复盘区间后点击「开始复盘」，区间内每个交易日都会独立复盘一次");
 })();
 </script>
-</body>
-</html>
+
+
+<div data-trae-edit-ui="true" class="trae-image-download-btn" title="Download image" style="position: fixed; display: none; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; background: var(--trae-bg-menu, #222427); border: 1px solid var(--trae-border-l2, rgba(255,255,255,0.12)); box-shadow: var(--trae-floating-shadow, 0px 2px 8px 0px rgba(0,0,0,0.2)); color: var(--trae-icon-default, #f5f9fe); cursor: pointer; z-index: 89990; transition: background 0.15s; pointer-events: auto;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 2v8m0 0L5 7m3 3l3-3M3 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg></div></body></html>
