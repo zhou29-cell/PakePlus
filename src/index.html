@@ -1,7 +1,7 @@
 <html lang="zh-CN" data-trae-theme="light"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>底部启动选股系统 · V3.20</title>
+<title>底部启动选股系统 · V3.21</title>
 <style>
 :root{
   --bg:#080e1c; --panel:#0f1a2e; --panel2:#111f36; --line:#1d2c47;
@@ -1286,7 +1286,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
 <div class="wrap">
   <header>
     <div>
-      <h1>底部启动选股系统<span class="v">V3.20</span></h1>
+      <h1>底部启动选股系统<span class="v">V3.21</span></h1>
       <p class="sub">全市场扫描 · 五维评分 · 环境自适应 · 历史复盘校验</p>
     </div>
     <div class="toolbar">
@@ -1328,12 +1328,12 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
     <h2>运行状态</h2>
     <div class="progress">
       <div class="bar"><i id="pbar"></i></div>
-      <div class="ptext"><span id="pmsg">点击「开始选股」抓取最新行情并运行 V3.20 策略</span><span id="ppct">0%</span></div>
+      <div class="ptext"><span id="pmsg">点击「开始选股」抓取最新行情并运行 V3.21 策略</span><span id="ppct">0%</span></div>
     </div>
   </div>
 
   <div class="card" id="resultCard" style="display:none">
-    <h2>V3.20 推荐标的</h2>
+    <h2>V3.21 推荐标的</h2>
     <div id="resultBody"></div>
     <div class="rowbtn">
       <button id="exportJson" class="ghost">导出 JSON</button>
@@ -1354,7 +1354,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
   </div>
 
   <div class="card" id="evalCard">
-    <h2>个股评测：按 V3.20 规则检验单只股票</h2>
+    <h2>个股评测：按 V3.21 规则检验单只股票</h2>
     <div class="bt-toolbar">
       <label>代码或名称 <input type="text" id="evalCode" placeholder="如 688981 / 中芯国际" style="width:190px"></label>
       <button id="evalRun" class="primary">开始评测</button>
@@ -1363,7 +1363,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
   </div>
 
   <div class="card" id="btCard">
-    <h2>历史复盘：用当前 V3.20 规则回看历史</h2>
+    <h2>历史复盘：用当前 V3.21 规则回看历史</h2>
     <div class="bt-toolbar">
       <label>复盘区间 <input type="date" id="btDate" min="2024-06-03" max="2026-11-08"> 至 <input type="date" id="btDateEnd" min="2024-06-03" max="2026-11-08"></label>
       <label>核心周期
@@ -1416,7 +1416,7 @@ const CFG = {
   // V3.12：未来 3 个月空间（ATR 年化推算）——目标 30%，先把过滤下限放宽到 18%
   EXP3M: { target: 0.30, floor: 0.18 },
   // V3.18：11 截面（2024×5 + 2025×3 + 2026×3，275 笔）A/B 落地的止盈止损，与 Python config.py 一致
-  STOP: { atrMult: 1.8, floor: 0.08, cap: 0.14 },
+  STOP: { atrMult: 1.8, floor: 0.08, cap: 0.14, capHi: 0.18, capHiScore: 85 },
   TRAIL: { atrMult: 2.5, floor: 0.12, cap: 0.20, actMult: 1.5, actFloor: 0.10, actCap: 0.18 },
   // 跳空追高保护：次日开盘较信号日收盘高开超过该幅度则不建仓
   GAP_MAX: 0.07,
@@ -2095,7 +2095,11 @@ function makeV3(rec, regime, score, watchOnly) {
   // V3.18：11 截面 A/B 落地——止损 1.8×ATR，夹在 8%~14%（与 Python config.py 一致）。
   // 旧结构止损实际被压到 -6%（约 1×ATR），正常波动即被打掉；
   // 11 截面 275 笔对照：执行收益均值 +1.42% → +4.68%。
-  const stopPct = clip(CFG.STOP.atrMult * a.atrPct / 100, CFG.STOP.floor, CFG.STOP.cap);
+  // V3.21：≥85 档放宽止损上限（cap 0.14→0.18）。20 截面 A/B：≥85 被止损后 43% 转正、
+  // r3 均值 +27%，且无一 maxDD 超过 -20%——8~14% 止损常被正常波动洗出；
+  // 80–85 及以下维持原 cap（该档止损后仅 12.5% 转正，放宽会放大真实亏损）。
+  const stopCapHi = score >= CFG.STOP.capHiScore ? CFG.STOP.capHi : CFG.STOP.cap;
+  const stopPct = clip(CFG.STOP.atrMult * a.atrPct / 100, CFG.STOP.floor, stopCapHi);
   const stop = a.price * (1 - stopPct);
   out.invalidation = stop;
   out.riskPct = -stopPct;
@@ -2139,18 +2143,18 @@ function makeV3(rec, regime, score, watchOnly) {
   }
   if (!watchOnly && regime.maxPositions > 0) {
     const reasonLines = [
-      `V3.20 市场环境为“${regime.label}”：${regime.advice}`,
-      `V3.20 以 ATR 校准预期空间，预计 1-3 个月核心区间 ${pctS(out.expLow)}~${pctS(out.expHigh)}，止损 ${pctS(out.riskPct, 1)}；浮盈 ≥${pctS(out.trailActivate, 0)} 后启动移动止盈，自最高价回落 ${pctS(out.trailPct, 0)} 收盘离场；浮盈 ≥8% 后若收盘跌破 +2% 且跌破 MA20 则锁盈离场。`,
+      `V3.21 市场环境为“${regime.label}”：${regime.advice}`,
+      `V3.21 以 ATR 校准预期空间，预计 1-3 个月核心区间 ${pctS(out.expLow)}~${pctS(out.expHigh)}，止损 ${pctS(out.riskPct, 1)}；浮盈 ≥${pctS(out.trailActivate, 0)} 后启动移动止盈，自最高价回落 ${pctS(out.trailPct, 0)} 收盘离场；浮盈 ≥8% 后若收盘跌破 +2% 且跌破 MA20 则锁盈离场。`,
     ];
     if (gapChase) {
-      reasonLines.push(`V3.20 跳空保护：今日已高开 ${pctS(a.changePct)}，超过 ${pctS(CFG.GAP_MAX, 0)} 上限，本次不建仓。`);
+      reasonLines.push(`V3.21 跳空保护：今日已高开 ${pctS(a.changePct)}，超过 ${pctS(CFG.GAP_MAX, 0)} 上限，本次不建仓。`);
     }
     out.reasons = rec.reasons.concat(reasonLines);
-    out.risks = rec.risks.concat(["V3.20 为环境自适应策略；若市场状态判断错误，可能错过快速反转或承受回撤。"]);
+    out.risks = rec.risks.concat(["V3.21 为环境自适应策略；若市场状态判断错误，可能错过快速反转或承受回撤。"]);
   }
   if (!watchOnly && regime.maxPositions > 0 && isRightPh) {
     out.reasons = out.reasons.concat([
-      `V3.20 右侧趋势：以 ATR 推算未来 3 个月空间 ${pctS(out.exp3m)}${out.meets30 ? "，达到 30% 目标" : "，暂未达 30% 目标"}；按趋势跟随持有，回踩 MA20 不破可加仓，跌破 ${stop.toFixed(2)} 或 MA60 走平即退出。`,
+      `V3.21 右侧趋势：以 ATR 推算未来 3 个月空间 ${pctS(out.exp3m)}${out.meets30 ? "，达到 30% 目标" : "，暂未达 30% 目标"}；按趋势跟随持有，回踩 MA20 不破可加仓，跌破 ${stop.toFixed(2)} 或 MA60 走平即退出。`,
     ]);
   }
   out.outlook1m = `${regime.label}环境：1 个月内以${isRightPh ? "趋势延续/回踩确认" : a.phaseCode === "launch1" ? "突破确认" : "放量启动"}为主，预期空间 ${pctS(out.expLow)}~${pctS(out.expHigh)}；跌破 ${stop.toFixed(2)} 失效，浮盈启动后按最高价回落 ${pctS(out.trailPct, 0)} 止盈。`;
@@ -3803,7 +3807,7 @@ function toRow(r) {
   const a = r.a;
   return {
     "代码": a.code, "名称": a.name, "行业": a.industry, "现价": +a.price.toFixed(2),
-    "阶段": a.phase, "等级": r.grade, "V3.20评分": +r.total.toFixed(1),
+    "阶段": a.phase, "等级": r.grade, "V3.21评分": +r.total.toFixed(1),
     "确定性": +r.certainty.toFixed(1), "市值(亿)": +(a.marketCap / 1e8).toFixed(1),
     "PE": +a.pe.toFixed(1), "ROE%": +a.roe.toFixed(2), "营收增速%": +a.revGrowth.toFixed(1),
     "净利增速%": +a.profitGrowth.toFixed(1), "毛利率%": +a.grossMargin.toFixed(1),
@@ -3905,7 +3909,7 @@ async function exportJson() {
   toast("正在导出 JSON…");
   try {
     const payload = { stats: state.stats, picks: state.picked.map(toRow), watchlist: state.watch.map(toRow) };
-    const r = await download(`选股_V3.20_${state.dataDate || "latest"}.json`, JSON.stringify(payload, null, 2), "application/json");
+    const r = await download(`选股_V3.21_${state.dataDate || "latest"}.json`, JSON.stringify(payload, null, 2), "application/json");
     if (r.status === "saved") { setProgress(0, `已导出到：${r.path}`); toast(`已导出到：\n${r.path}`); }
     else if (r.status === "cancelled") toast("已取消导出");
     else { setProgress(0, "已触发浏览器下载"); toast("已触发浏览器下载"); }
@@ -4422,7 +4426,7 @@ function renderBacktest(b) {
   }
 
   if (!b.rows.length) {
-    $("btBody").innerHTML = `<div class="bt-empty">该日 ${b.regimeLabel} 环境下 V3.20 未选出标的（空仓即结论）。
+    $("btBody").innerHTML = `<div class="bt-empty">该日 ${b.regimeLabel} 环境下 V3.21 未选出标的（空仓即结论）。
       基准同期 ${s.horizon || ""} 收益 ${fmt(s.bench)}，规则的作用是规避而非获利。</div>`;
     $("btPill").textContent = `${b.asof} · ${b.regimeLabel} · 空仓 · 用时 ${(b.elapsed || 0).toFixed(1)}s`;
     $("btActions").style.display = "flex";
@@ -4817,7 +4821,7 @@ async function exportBtJson() {
   if (!state.bt) { setBt(0, "请先运行复盘，再导出复盘 JSON"); toast("请先运行复盘，再导出复盘 JSON", true); return; }
   toast("正在导出复盘 JSON…");
   try {
-    const r = await download(`复盘_V3.20_${state.bt.asof}.json`, JSON.stringify(state.bt, null, 2), "application/json");
+    const r = await download(`复盘_V3.21_${state.bt.asof}.json`, JSON.stringify(state.bt, null, 2), "application/json");
     if (r.status === "saved") { setBt(0, `已导出到：${r.path}`); toast(`已导出到：\n${r.path}`); }
     else if (r.status === "cancelled") toast("已取消导出");
     else { setBt(0, "已触发浏览器下载"); toast("已触发浏览器下载"); }
