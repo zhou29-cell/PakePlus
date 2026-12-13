@@ -1365,7 +1365,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
   <div class="card" id="btCard">
     <h2>历史复盘：用当前 V3.20 规则回看历史</h2>
     <div class="bt-toolbar">
-      <label>复盘区间 <input type="date" id="btDate" min="2024-06-03" max="2026-11-07"> 至 <input type="date" id="btDateEnd" min="2024-06-03" max="2026-11-07"></label>
+      <label>复盘区间 <input type="date" id="btDate" min="2024-06-03" max="2026-11-08"> 至 <input type="date" id="btDateEnd" min="2024-06-03" max="2026-11-08"></label>
       <label>核心周期
         <select id="btHorizon">
           <option value="3M">3 个月（63 交易日）</option>
@@ -2169,7 +2169,9 @@ function selectV3(scored, regime) {
     const sc = computeV2Score(r, regime);
     meta.set(r, { sc, out: makeV3(r, regime, sc, false) });
   }
-  const bucket = (s) => Math.floor(s / 5);
+  // V3.20 排序修正：85 分以上与 80–85 合并为同一桶（桶 16），
+  // 档内先按盈亏比排序，避免高分尾部无条件挤占高赔率标的。
+  const bucket = (s) => Math.min(16, Math.floor(s / 5));
   cands.sort((x, y) => {
     const a = meta.get(x), b = meta.get(y);
     if (bucket(a.sc) !== bucket(b.sc)) return bucket(b.sc) - bucket(a.sc);
