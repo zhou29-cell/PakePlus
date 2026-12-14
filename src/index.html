@@ -3647,7 +3647,8 @@ async function runScan() {
       avgRR: picked.length ? picked.reduce((s, r) => s + r.riskReward, 0) / picked.length : null,
       elapsed: state.stats.elapsed,
       scope: limit ? "preview" : "all",
-      regime, stats: state.stats, picked, watch,
+      regime, stats: state.stats,
+      picked: picked.map(slimPickRow), watch: watch.map(slimPickRow),
     });
     const srcLine = $("srcRun");
     if (srcLine) {
@@ -3680,6 +3681,9 @@ function shiftDate(dateStr, days) {
 /* ---------- 渲染 ---------- */
 function renderRegime(regime, st) {
   $("regimeCard").style.display = "block";
+  // 指标标签与「当前基准」统一取自 indexActive：避免历史降级残留让两处名称不一致
+  const ixLabel = indexActive.name;
+  document.querySelectorAll(".ixName").forEach((e) => { e.textContent = ixLabel; });
   const badge = $("regimeBadge");
   badge.className = "badge " + regime.code;
   badge.textContent = regime.label;
@@ -3731,30 +3735,41 @@ function rowHtml(r, i, live) {
 }
 
 function detailHtml(r) {
-  const a = r.a;
+  const a = r.a || {};
+  const num = (v, d = 0) => (typeof v === "number" && isFinite(v) ? v : d);
+  const sc = r.scores || {};
   const sub = [
-    ["底部结构", r.scores.bottom], ["启动信号", r.scores.launch],
-    ...(a.phaseCode === "rightside" ? [["趋势延续", r.scores.trend]] : []),
-    ["相对强度", r.scores.relative],
-    ["基本面", r.scores.fundamental], ["创新稀缺", r.scores.innovation], ["风险扣分", r.scores.risk],
+    ["底部结构", num(sc.bottom)], ["启动信号", num(sc.launch)],
+    ...(a.phaseCode === "rightside" ? [["趋势延续", num(sc.trend)]] : []),
+    ["相对强度", num(sc.relative)],
+    ["基本面", num(sc.fundamental)], ["创新稀缺", num(sc.innovation)], ["风险扣分", num(sc.risk)],
   ].map(([k, v]) => `<div>${k}<b>${v.toFixed(1)}</b></div>`).join("");
   const metrics = [
-    ["行业", a.industry || "未分类"], ["市值", (a.marketCap / 1e8).toFixed(0) + " 亿"],
-    ["PE", a.pe > 0 ? a.pe.toFixed(1) : "亏损"], ["ROE", a.roe.toFixed(1) + "%"],
-    ["净利增速", a.profitGrowth.toFixed(1) + "%"], ["距 250 日高点", "-" + (a.drawdown250 * 100).toFixed(1) + "%"],
-    ["距 MA20", (a.distMa20 * 100).toFixed(1) + "%"], ["RSI", a.rsi.toFixed(1)],
-    ["ATR%", a.atrPct.toFixed(1) + "%"], ["止损", r.riskPct.toFixed(1) + "%"],
-    ...(r.exp3m != null ? [["3 个月空间", (r.exp3m * 100).toFixed(0) + "%" + (r.meets30 ? " ✓" : "")]] : []),
+    ["行业", a.industry || "未分类"], ["市值", (num(a.marketCap) / 1e8).toFixed(0) + " 亿"],
+    ["PE", num(a.pe) > 0 ? num(a.pe).toFixed(1) : "亏损"], ["ROE", num(a.roe).toFixed(1) + "%"],
+    ["净利增速", num(a.profitGrowth).toFixed(1) + "%"], ["距 250 日高点", "-" + (num(a.drawdown250) * 100).toFixed(1) + "%"],
+    ["距 MA20", (num(a.distMa20) * 100).toFixed(1) + "%"], ["RSI", num(a.rsi).toFixed(1)],
+    ["ATR%", num(a.atrPct).toFixed(1) + "%"], ["止损", num(r.riskPct).toFixed(1) + "%"],
+    ...(typeof r.exp3m === "number" ? [["3 个月空间", (r.exp3m * 100).toFixed(0) + "%" + (r.meets30 ? " ✓" : "")]] : []),
   ].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join("");
+  // 兼容旧版本存档：缺失字段时不报错，给出明确提示
+  const list = (arr, tip) => (Array.isArray(arr) && arr.length)
+    ? arr.map((x) => `<li>${x}</li>`).join("")
+    : `<li class="muted">${tip}</li>`;
+  const outlook = [];
+  if (r.entryPlan) outlook.push(r.entryPlan);
+  if (r.outlook1m) outlook.push("1 个月：" + r.outlook1m);
+  if (r.outlook3m) outlook.push("3 个月：" + r.outlook3m);
+  const outlookHtml = outlook.length
+    ? `<ul>${outlook.map((x) => `<li>${x}</li>`).join("")}</ul>`
+    : `<ul><li class="muted">该记录未保存介入计划（旧版本存档）</li></ul>`;
   return `<tr class="detail"><td colspan="14"><div class="detail-box">
     <div>
       <div class="detail-cols">
-        <div class="detail-sec"><h4>推荐理由</h4><ul>${r.reasons.map((x) => `<li>${x}</li>`).join("")}</ul></div>
-        <div class="detail-sec"><h4>风险提示</h4><ul>${r.risks.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+        <div class="detail-sec"><h4>推荐理由</h4><ul>${list(r.reasons, "该记录未保存推荐理由（旧版本存档）")}</ul></div>
+        <div class="detail-sec"><h4>风险提示</h4><ul>${list(r.risks, "该记录未保存风险提示（旧版本存档）")}</ul></div>
       </div>
-      <div class="detail-sec"><h4>介入与展望</h4>
-        <ul><li>${r.entryPlan}</li><li>1 个月：${r.outlook1m}</li><li>3 个月：${r.outlook3m}</li></ul>
-      </div>
+      <div class="detail-sec"><h4>介入与展望</h4>${outlookHtml}</div>
     </div>
     <div>
       <div class="detail-sec"><h4>五维评分</h4><div class="subscores">${sub}</div></div>
@@ -3787,10 +3802,13 @@ function renderResults(picked, watch, regime, st, liveMap) {
         : "");
     const rows = Array.from(body.querySelectorAll("tr.row"));
     const details = Array.from(body.querySelectorAll("tr.detail"));
+    // 详情行统一排在所有数据行之后，按顺序一一对应：第 i 行 ↔ 第 i 个详情块
     const activate = (tr) => {
-      const target = tr.nextElementSibling;
-      rows.forEach((r) => r.classList.toggle("active", r === tr));
-      details.forEach((d) => { d.style.display = (d === target) ? "" : "none"; });
+      const idx = rows.indexOf(tr);
+      if (idx < 0) return;
+      rows.forEach((r, i) => r.classList.toggle("active", i === idx));
+      details.forEach((d, i) => { d.style.display = (i === idx) ? "" : "none"; });
+      const target = details[idx];
       if (target && target.scrollIntoView && tr.getBoundingClientRect().top < 0) {
         target.scrollIntoView({ block: "nearest" });
       }
@@ -4729,6 +4747,26 @@ function loadScanHist() {
 function saveScanHist(list) {
   scanCache = list.slice(-20);
   try { localStorage.setItem(SCAN_KEY, JSON.stringify(scanCache)); } catch (e) { /* 忽略 */ }
+}
+// 存档用：只保留详情渲染所需的标量字段，避免 a 里的大数组撑爆 localStorage 导致存档失败
+function slimPickRow(r) {
+  const a = r.a || {};
+  return {
+    a: {
+      code: a.code, name: a.name, phase: a.phase, phaseCode: a.phaseCode, price: a.price,
+      industry: a.industry, marketCap: a.marketCap, pe: a.pe, roe: a.roe, profitGrowth: a.profitGrowth,
+      drawdown250: a.drawdown250, distMa20: a.distMa20, rsi: a.rsi, atrPct: a.atrPct,
+      ret60: a.ret60, excess20: a.excess20, excess60: a.excess60,
+    },
+    scores: r.scores ? { ...r.scores } : undefined,
+    total: r.total, certainty: r.certainty, grade: r.grade, gradeCode: r.gradeCode,
+    probability: r.probability, regime: r.regime,
+    expLow: r.expLow, expHigh: r.expHigh, exp3m: r.exp3m, meets30: r.meets30,
+    targetPrice: r.targetPrice, invalidation: r.invalidation, riskPct: r.riskPct,
+    riskReward: r.riskReward, trailPct: r.trailPct, trailActivate: r.trailActivate,
+    entryPlan: r.entryPlan, reasons: r.reasons, risks: r.risks,
+    outlook1m: r.outlook1m, outlook3m: r.outlook3m, gapChase: r.gapChase,
+  };
 }
 function saveScanRecord(rec) {
   const hist = loadScanHist().filter((x) => x.asof !== rec.asof);
