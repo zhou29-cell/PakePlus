@@ -58,14 +58,18 @@ th.l,td.l{text-align:left}
 td{padding:10px 8px;border-bottom:1px solid #142035;text-align:right;white-space:nowrap}
 tbody tr.row{cursor:pointer;transition:background .15s}
 tbody tr.row:hover{background:#12203a}
+tbody tr.row.active{background:#16294a;box-shadow:inset 3px 0 0 var(--blue)}
+tbody tr.row.active td{color:var(--text)}
 tbody tr.detail td{background:#0b1626;padding:0;border-bottom:1px solid var(--line)}
-.detail-box{padding:14px 16px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-.detail-box h4{margin:0 0 6px;font-size:12px;color:var(--dim);font-weight:500;letter-spacing:.8px}
-.detail-box ul{margin:0;padding-left:16px;color:#c7d5ec;font-size:12.5px}
-.detail-box li{margin:3px 0}
-.subscores{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.subscores div{background:#0f1c30;border:1px solid #17253d;border-radius:8px;padding:6px 8px;font-size:11.5px;color:var(--muted)}
-.subscores b{display:block;color:var(--text);font-size:13px}
+.detail-box{padding:12px 14px;display:grid;grid-template-columns:1.5fr .95fr;gap:16px;align-items:start}
+.detail-box h4{margin:0 0 5px;font-size:11px;color:var(--dim);font-weight:600;letter-spacing:.6px}
+.detail-box ul{margin:0;padding-left:15px;color:#c7d5ec;font-size:12px;line-height:1.55}
+.detail-box li{margin:2px 0}
+.detail-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+.detail-sec+.detail-sec{margin-top:10px}
+.subscores{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.subscores div{background:#0f1c30;border:1px solid #17253d;border-radius:7px;padding:5px 8px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.subscores b{color:var(--text);font-size:12.5px;font-variant-numeric:tabular-nums}
 .grade{font-weight:600}
 .g-S{color:var(--gold)}.g-A{color:var(--green)}.g-B{color:var(--blue)}.g-C{color:var(--muted)}
 .up{color:var(--red)}.down{color:var(--green)}
@@ -106,6 +110,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover{opacity:1}
 #evalBody li{margin:3px 0}
 @media(max-width:760px){
   .detail-box{grid-template-columns:1fr}
+  .detail-cols{grid-template-columns:1fr;gap:8px}
   th:nth-child(4),td:nth-child(4),th:nth-child(6),td:nth-child(6){display:none}
 }
 </style>
@@ -1112,14 +1117,18 @@ th.l, td.l { text-align: left; }
 td { padding: 10px 8px; border-bottom: 1px solid rgb(20, 32, 53); text-align: right; white-space: nowrap; }
 tbody tr.row { cursor: pointer; transition: background 0.15s; }
 tbody tr.row:hover { background: rgb(18, 32, 58); }
+tbody tr.row.active { background: rgb(22, 41, 74); box-shadow: inset 3px 0 0 var(--blue); }
+tbody tr.row.active td { color: var(--text); }
 tbody tr.detail td { background: rgb(11, 22, 38); padding: 0px; border-bottom: 1px solid var(--line); }
-.detail-box { padding: 14px 16px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
-.detail-box h4 { margin: 0px 0px 6px; font-size: 12px; color: var(--dim); font-weight: 500; letter-spacing: 0.8px; }
-.detail-box ul { margin: 0px; padding-left: 16px; color: rgb(199, 213, 236); font-size: 12.5px; }
-.detail-box li { margin: 3px 0px; }
-.subscores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.subscores div { background: rgb(15, 28, 48); border: 1px solid rgb(23, 37, 61); border-radius: 8px; padding: 6px 8px; font-size: 11.5px; color: var(--muted); }
-.subscores b { display: block; color: var(--text); font-size: 13px; }
+.detail-box { padding: 12px 14px; display: grid; grid-template-columns: 1.5fr 0.95fr; gap: 16px; align-items: start; }
+.detail-box h4 { margin: 0px 0px 5px; font-size: 11px; color: var(--dim); font-weight: 600; letter-spacing: 0.6px; }
+.detail-box ul { margin: 0px; padding-left: 15px; color: rgb(199, 213, 236); font-size: 12px; line-height: 1.55; }
+.detail-box li { margin: 2px 0px; }
+.detail-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
+.detail-sec + .detail-sec { margin-top: 10px; }
+.subscores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+.subscores div { background: rgb(15, 28, 48); border: 1px solid rgb(23, 37, 61); border-radius: 7px; padding: 5px 8px; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.subscores b { color: var(--text); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .grade { font-weight: 600; }
 .g-S { color: var(--gold); }
 .g-A { color: var(--green); }
@@ -1162,6 +1171,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
 #evalBody li { margin: 3px 0px; }
 @media (max-width: 760px) {
   .detail-box { grid-template-columns: 1fr; }
+  .detail-cols { grid-template-columns: 1fr; gap: 8px; }
   th:nth-child(4), td:nth-child(4), th:nth-child(6), td:nth-child(6) { display: none; }
 }
 :root { --trae-layer-image-download: 89990; --trae-layer-browser-inspect-overlay: 90000; --trae-layer-browser-inspect-highlight: 90010; --trae-layer-browser-inspect-action: 90020; --trae-layer-text-selection-action: 90030; --trae-layer-edit-tooltip: 100095; }
@@ -1365,7 +1375,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
   <div class="card" id="btCard">
     <h2>历史复盘：用当前 V3.21 规则回看历史</h2>
     <div class="bt-toolbar">
-      <label>复盘区间 <input type="date" id="btDate" min="2024-06-03" max="2026-11-08"> 至 <input type="date" id="btDateEnd" min="2024-06-03" max="2026-11-08"></label>
+      <label>复盘区间 <input type="date" id="btDate" min="2024-06-03" max="2026-11-09"> 至 <input type="date" id="btDateEnd" min="2024-06-03" max="2026-11-09"></label>
       <label>核心周期
         <select id="btHorizon">
           <option value="3M">3 个月（63 交易日）</option>
@@ -1416,7 +1426,7 @@ const CFG = {
   // V3.12：未来 3 个月空间（ATR 年化推算）——目标 30%，先把过滤下限放宽到 18%
   EXP3M: { target: 0.30, floor: 0.18 },
   // V3.18：11 截面（2024×5 + 2025×3 + 2026×3，275 笔）A/B 落地的止盈止损，与 Python config.py 一致
-  STOP: { atrMult: 1.8, floor: 0.08, cap: 0.14, capHi: 0.18, capHiScore: 85 },
+  STOP: { atrMult: 1.8, floor: 0.08, cap: 0.14 },
   TRAIL: { atrMult: 2.5, floor: 0.12, cap: 0.20, actMult: 1.5, actFloor: 0.10, actCap: 0.18 },
   // 跳空追高保护：次日开盘较信号日收盘高开超过该幅度则不建仓
   GAP_MAX: 0.07,
@@ -2095,11 +2105,7 @@ function makeV3(rec, regime, score, watchOnly) {
   // V3.18：11 截面 A/B 落地——止损 1.8×ATR，夹在 8%~14%（与 Python config.py 一致）。
   // 旧结构止损实际被压到 -6%（约 1×ATR），正常波动即被打掉；
   // 11 截面 275 笔对照：执行收益均值 +1.42% → +4.68%。
-  // V3.21：≥85 档放宽止损上限（cap 0.14→0.18）。20 截面 A/B：≥85 被止损后 43% 转正、
-  // r3 均值 +27%，且无一 maxDD 超过 -20%——8~14% 止损常被正常波动洗出；
-  // 80–85 及以下维持原 cap（该档止损后仅 12.5% 转正，放宽会放大真实亏损）。
-  const stopCapHi = score >= CFG.STOP.capHiScore ? CFG.STOP.capHi : CFG.STOP.cap;
-  const stopPct = clip(CFG.STOP.atrMult * a.atrPct / 100, CFG.STOP.floor, stopCapHi);
+  const stopPct = clip(CFG.STOP.atrMult * a.atrPct / 100, CFG.STOP.floor, CFG.STOP.cap);
   const stop = a.price * (1 - stopPct);
   out.invalidation = stop;
   out.riskPct = -stopPct;
@@ -3742,14 +3748,17 @@ function detailHtml(r) {
   ].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join("");
   return `<tr class="detail"><td colspan="14"><div class="detail-box">
     <div>
-      <h4>推荐理由</h4><ul>${r.reasons.map((x) => `<li>${x}</li>`).join("")}</ul>
-      <h4 style="margin-top:10px">风险提示</h4><ul>${r.risks.map((x) => `<li>${x}</li>`).join("")}</ul>
-      <h4 style="margin-top:10px">介入与展望</h4>
-      <ul><li>${r.entryPlan}</li><li>1 个月：${r.outlook1m}</li><li>3 个月：${r.outlook3m}</li></ul>
+      <div class="detail-cols">
+        <div class="detail-sec"><h4>推荐理由</h4><ul>${r.reasons.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+        <div class="detail-sec"><h4>风险提示</h4><ul>${r.risks.map((x) => `<li>${x}</li>`).join("")}</ul></div>
+      </div>
+      <div class="detail-sec"><h4>介入与展望</h4>
+        <ul><li>${r.entryPlan}</li><li>1 个月：${r.outlook1m}</li><li>3 个月：${r.outlook3m}</li></ul>
+      </div>
     </div>
     <div>
-      <h4>五维评分</h4><div class="subscores">${sub}</div>
-      <h4 style="margin-top:10px">关键指标</h4><div class="subscores">${metrics}</div>
+      <div class="detail-sec"><h4>五维评分</h4><div class="subscores">${sub}</div></div>
+      <div class="detail-sec"><h4>关键指标</h4><div class="subscores">${metrics}</div></div>
     </div>
   </div></td></tr>`;
 }
@@ -3777,16 +3786,22 @@ function renderResults(picked, watch, regime, st, liveMap) {
         ? `<div class="bt-note">当前价为回放时获取的最近一个交易日收盘价${liveMap.quoteDate ? `（数据截至 ${liveMap.quoteDate}）` : ""}；收益率 = 当前价 / 建议买入价 - 1，用于回看当时所选股票的实际表现。</div>`
         : "");
     const rows = Array.from(body.querySelectorAll("tr.row"));
-    rows.forEach((tr) => tr.addEventListener("click", () => {
-      const detail = tr.nextElementSibling;
-      if (detail && detail.classList.contains("detail")) {
-        detail.style.display = detail.style.display === "none" ? "" : "none";
-      }
-    }));
-    // 默认只展开第一只
     const details = Array.from(body.querySelectorAll("tr.detail"));
+    const activate = (tr) => {
+      const target = tr.nextElementSibling;
+      rows.forEach((r) => r.classList.toggle("active", r === tr));
+      details.forEach((d) => { d.style.display = (d === target) ? "" : "none"; });
+      if (target && target.scrollIntoView && tr.getBoundingClientRect().top < 0) {
+        target.scrollIntoView({ block: "nearest" });
+      }
+    };
+    rows.forEach((tr) => {
+      tr.addEventListener("click", () => activate(tr));
+      tr.addEventListener("dblclick", () => activate(tr));
+    });
+    // 默认展示第一只的详情
     details.forEach((d) => { d.style.display = "none"; });
-    if (details[0]) details[0].style.display = "";
+    if (rows[0]) activate(rows[0]);
   }
 
   $("watchCard").style.display = watch.length ? "block" : "none";
