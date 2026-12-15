@@ -2078,7 +2078,7 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
       </div>
       <button class="icon-btn" id="btn-undo" title="撤销（Ctrl+Z）"><svg><use href="#i-undo"></use></svg></button>
       <button class="icon-btn" id="btn-redo" title="重做（Ctrl+Shift+Z）"><svg><use href="#i-redo"></use></svg></button>
-      <button class="btn ghost record-btn" id="btn-record" title="录像（最长 1 小时），再次点击结束并自动导入视频轨"><span class="rec-dot"></span><span id="rec-label">录像</span></button>
+      <button class="btn ghost record-btn" id="btn-record" title="录像（最长 2 小时），再次点击结束并自动导入视频轨"><span class="rec-dot"></span><span id="rec-label">录像</span></button>
       <select class="select audio-src" id="audio-source" title="声音来源（录像与语音转写共用）：话筒=现场讲解/会议；系统声音=录屏内录（正在播放的视频/网课，数字复制、音质最好）；话筒+系统=边看边讲；关闭=不录声音">
         <option value="mic">音源：话筒</option>
         <option value="system">音源：系统声音</option>
@@ -2496,6 +2496,25 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
     </div>
   </div>
 
+  <div class="modal rec-modal" id="rec-modal">
+    <div class="modal-head">
+      <div><span class="panel-eyebrow">Record</span><h2>开始录像</h2></div>
+      <button class="icon-btn" data-close="1"><svg><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-block">
+        <label class="form-label">画面来源</label>
+        <select class="select" id="capture-source" title="屏幕/窗口=共享画面；HDMI采集卡=后台直接采集采集卡信号，不弹出共享窗口"><option value="screen">屏幕 / 窗口（共享）</option><option value="7e116da8a89374dfff513c9d61ad8cf3d2f4107f75effecb735e337b771cfa77">采集卡：视频设备（FaceTime HD Camera）</option></select>
+      </div>
+      <div class="rec-audio-note" id="rec-src-note">开始后会弹出共享对话框，请选择「整个屏幕」并勾选「共享系统音频」（若需要系统声音）。</div>
+      <div class="rec-audio-note">声音按顶栏「音源」设置录制；选采集卡时可在音源中选「采集卡声音」，与画面一起录。</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close="1">取消</button>
+      <button class="btn primary" id="btn-rec-start"><span class="rec-dot"></span>开始录像</button>
+    </div>
+  </div>
+
   <div class="modal crop-modal" id="crop-modal">
     <div class="modal-head">
       <div><span class="panel-eyebrow">Crop</span><h2>裁切图片</h2></div>
@@ -2576,7 +2595,7 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
             <li><b>导入素材</b> — 支持 MP4 / MOV / WebM / MKV 视频、常见图片、MP3 / WAV / M4A 音频与 TXT 文本。</li>
             <li><b>编排轨道</b> — 点击素材「+」加入时间轴，拖动片段移动，拖动两端进行裁剪。</li>
             <li><b>叠加内容</b> — 文本、图片、字幕拥有独立的入场 / 出场动画与样式设置；字幕支持滚动上移、静态多行与跑马灯三种呈现方式，滚动类字幕可调滚动速度。</li>
-            <li><b>录像</b> — 点击右上角「录像」，最长可录制 <b>1 小时</b>；再次点击「录像」按钮即可结束（也可按 <b>Esc</b>），录像会自动导入视频轨。开始录像后会自动使用推荐默认声音来源录制（不会再弹出声音来源选择框）；若想录到系统声音，请在系统里启用<b>立体声混音</b>或安装虚拟声卡，并让它成为默认录音设备。</li>
+            <li><b>录像</b> — 点击右上角「录像」，最长可录制 <b>2 小时</b>；再次点击「录像」按钮即可结束（也可按 <b>Esc</b>），录像会自动导入视频轨。开始录像后会自动使用推荐默认声音来源录制（不会再弹出声音来源选择框）；若想录到系统声音，请在系统里启用<b>立体声混音</b>或安装虚拟声卡，并让它成为默认录音设备。</li>
             <li><b>扩展屏播放</b> — 点击「扩展屏」会打开一个<b>独立的播放窗口</b>并自动放到扩展屏（找不到扩展屏时退为小窗口，可拖过去后双击全屏），播放窗口内双击即可退出；主屏可继续编辑，修改会实时同步到播放窗口。再次点击「扩展屏」按钮会停止播放并<b>关闭播放窗口</b>；退出软件时扩展屏窗口也会自动关闭。</li>
             <li><b>导出</b> — 右上角「导出视频」，自动优先输出 MP4，否则回退 WebM。</li>
             <li><b>文字配音</b> — 左侧切到「文字配音」，输入文本、选择普通话朗读者，生成的语音会加入<b>音频轨</b>（与背景音乐同轨，但可单独裁剪与调节音量，互不影响；离线合成，需在桌面版中使用）。</li>
@@ -6278,7 +6297,7 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
 (function () {
   const FC = window.FC, u = FC.u, store = FC.store;
 
-  const MAX_MS = 3600 * 1000;
+  const MAX_MS = 7200 * 1000;
   // 优先 H.264（MP4/avc1）：Windows/WebView2 上 H.264 走 GPU 硬件编码
   // （Intel Quick Sync / NVIDIA NVENC / AMD VCE），不占用 CPU。
   // 三同步（扩展屏播放+主屏编辑+录像）时 CPU 繁忙，VP8/VP9 的 libvpx 软编码
@@ -6429,23 +6448,92 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
         : { mode: 'none' };
     },
 
+    /* ===== 采集卡（HDMI / USB 采集设备）=====
+       插上采集卡后枚举 videoinput，可在「录像源」中直接选用；录像走 getUserMedia
+       后台采集，不弹共享窗口。unlock=true 时申请一次视频权限以解锁设备名。 */
+    async listVideoInputs(unlock) {
+      const md = navigator.mediaDevices;
+      if (!md || !md.enumerateDevices) return [];
+      const grab = async () => (await md.enumerateDevices())
+        .filter(d => d.kind === 'videoinput' && d.deviceId)
+        .map(d => ({ deviceId: d.deviceId, label: d.label || '' }));
+      let list = [];
+      try { list = await grab(); } catch (e) { return []; }
+      if (unlock && !list.some(d => d.label)) {
+        try {
+          const tmp = await md.getUserMedia({ video: true });
+          tmp.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+          list = await grab();
+        } catch (e) {}
+      }
+      return list;
+    },
+
+    getCaptureDevice() {
+      try { return localStorage.getItem('fc.captureDevice') || ''; } catch (e) { return ''; }
+    },
+
+    setCaptureDevice(id) {
+      if (this.rec) return; // 录像中不切换来源
+      try { localStorage.setItem('fc.captureDevice', id || ''); } catch (e) {}
+    },
+
+    /* 从录音设备里挑出采集卡音频输入（HDMI 采集卡通常同时提供一个 USB/数字音频输入）。
+       匹配不到返回 null，调用方回退话筒。 */
+    async pickCaptureAudioDevice() {
+      const list = await this.listAudioInputs();
+      if (!list.length) return null;
+      const score = d => {
+        const l = (d.label || '').toLowerCase();
+        let s = 0;
+        if (/hdmi|采集|capture|elgato|avermedia|圆刚|game\s*capture/.test(l)) s += 5;
+        if (/usb/.test(l)) s += 2;
+        if (/digital|数字/.test(l)) s += 2;
+        return s;
+      };
+      let best = null, bs = 0;
+      for (const d of list) {
+        const s = score(d);
+        if (s > bs) { bs = s; best = d; }
+      }
+      return best;
+    },
+
+    /* 打开指定录音设备（不弹窗）；严格约束失败时退回基础约束 */
+    async _openAudioDevice(deviceId) {
+      const md = navigator.mediaDevices;
+      const strict = {
+        echoCancellation: false, noiseSuppression: false, autoGainControl: false,
+        channelCount: 2, sampleRate: 48000
+      };
+      if (deviceId) strict.deviceId = { exact: deviceId };
+      try {
+        return await md.getUserMedia({ audio: strict });
+      } catch (e) {
+        const fallback = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+        if (deviceId) fallback.deviceId = { exact: deviceId };
+        return await md.getUserMedia({ audio: fallback });
+      }
+    },
+
     /* ===== 声音来源（录像与语音转写共用，默认话筒）=====
        mic    话筒拾音：现场讲解、会议。
        system 系统声音（WASAPI 环回）：录屏里正在播放的视频/网课/直播。
               数字域直接复制，不经扬声器与空气，音质和转写准确率都远好于话筒翻录。
        mix    话筒 + 系统声音：边看边讲。
+       capture 采集卡声音：HDMI/USB 采集卡自带的音频输入（配合采集卡画面使用）。
        none   关闭声音。
        默认话筒：会议/现场讲解场景下，环回会把微信提示音、系统通知一起录进去，反而更脏。 */
     getAudioSource() {
       try {
         const v = localStorage.getItem('fc.audioSource');
-        if (v === 'mic' || v === 'system' || v === 'mix' || v === 'none') return v;
+        if (v === 'mic' || v === 'system' || v === 'mix' || v === 'none' || v === 'capture') return v;
       } catch (e) {}
       return 'mic';
     },
 
     setAudioSource(v) {
-      const ok = (v === 'mic' || v === 'system' || v === 'mix' || v === 'none') ? v : 'mic';
+      const ok = (v === 'mic' || v === 'system' || v === 'mix' || v === 'none' || v === 'capture') ? v : 'mic';
       try { localStorage.setItem('fc.audioSource', ok); } catch (e) {}
       // 切回话筒/关闭时，释放转写用的系统声音共享，避免屏幕共享指示灯常亮。
       // 正在录像或用该音源转写时不动，等本次结束再释放。
@@ -6583,7 +6671,9 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
         return;
       }
       const md = navigator.mediaDevices;
-      if (!md || typeof md.getDisplayMedia !== 'function') {
+      // 采集卡模式：后台 getUserMedia 采集，不弹共享窗口；屏幕模式仍需 getDisplayMedia
+      let capDevice = this.getCaptureDevice();
+      if (!md || (!capDevice && typeof md.getDisplayMedia !== 'function')) {
         u.toast('当前环境不支持录像，请使用 Chrome / Edge 或桌面版运行', 'error', 3800);
         return;
       }
@@ -6591,19 +6681,36 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
       // ===== 声音来源（默认话筒）=====
       // system/mix 需要系统声音环回：必须与显示采集一起申请，Windows 上只有共享
       // 「整个屏幕 / 标签页」才提供系统音频。话筒模式仍用 audio:false，避免驱动自检音被误收。
-      const audioMode = this.getAudioSource();
-      const wantSystem = (audioMode === 'system' || audioMode === 'mix');
+      let audioMode = this.getAudioSource();
+      // 未选采集卡时，「采集卡声音」没有意义，回退话筒
+      if (!capDevice && audioMode === 'capture') audioMode = 'mic';
+      const wantSystem = !capDevice && (audioMode === 'system' || audioMode === 'mix');
       const wantMic = (audioMode === 'mic' || audioMode === 'mix');
 
       let media;
       try {
-        media = await md.getDisplayMedia({
-          video: { frameRate: 30, surfaceHint: 'monitor' },
-          audio: wantSystem
-        });
+        if (capDevice) {
+          media = await md.getUserMedia({
+            video: {
+              deviceId: { exact: capDevice },
+              width: { ideal: 1920 },
+              height: { ideal: 1080 },
+              frameRate: { ideal: 30 }
+            },
+            audio: false
+          });
+        } else {
+          media = await md.getDisplayMedia({
+            video: { frameRate: 30, surfaceHint: 'monitor' },
+            audio: wantSystem
+          });
+        }
       } catch (err) {
-        if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
-          u.toast('已取消录像', 'info', 1800);
+        const name = err && err.name;
+        if (name === 'NotAllowedError' || name === 'AbortError') {
+          u.toast(capDevice ? '采集卡权限被拒绝，请在系统/浏览器中允许访问该视频设备' : '已取消录像', 'info', 2600);
+        } else if (name === 'NotFoundError' || name === 'OverconstrainedError') {
+          u.toast('未找到所选采集卡，请确认设备已连接后在「录像源」中重新选择', 'error', 4200);
         } else {
           u.toast('无法开始录像：' + ((err && err.message) || err), 'error', 3800);
         }
@@ -6634,12 +6741,25 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
       }
 
       // ===== 共享提示：指定窗口被遮挡会变黑，优先选「整个屏幕」 =====
-      u.toast('请在共享对话框中优先选<b>「整个屏幕」</b>，切换应用时录像不会变黑', 'info', 4200);
+      if (!capDevice) {
+        u.toast('请在共享对话框中优先选<b>「整个屏幕」</b>，切换应用时录像不会变黑', 'info', 4200);
+      }
+
+      // ===== 采集卡声音（后台获取，不弹共享框）=====
+      // capture/system/mix 在采集卡模式下都走采集卡自带的音频输入；取不到则回退话筒。
+      let cardStream = null;
+      if (capDevice && (audioMode === 'capture' || audioMode === 'system' || audioMode === 'mix')) {
+        const cardDev = await this.pickCaptureAudioDevice();
+        if (cardDev) {
+          try { cardStream = await this._openAudioDevice(cardDev.deviceId); } catch (e) { cardStream = null; }
+        }
+      }
 
       // ===== 麦克风权限预检：若已被永久拒绝，提示用户重置后再继续 =====
       // 浏览器对每个 origin 的麦克风权限一旦拒绝就永久生效，无法从网页代码改回允许。
       // 这里提前检测并给出清晰指引，避免用户反复录像却无声一头雾水。
-      const needMic = (wantMic || (wantSystem && !sysStream));
+      let needMic = (wantMic || (wantSystem && !sysStream));
+      if (!cardStream && (audioMode === 'capture' || audioMode === 'system')) needMic = true;
       if (needMic) {
         try {
           if (navigator.permissions && navigator.permissions.query) {
@@ -6713,18 +6833,29 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
         return tracks.length ? new MediaStream(tracks) : null;
       };
       let captureAudio = null;
+      let audioStreams;
       if (audioMode === 'mic') {
-        captureAudio = micStream ? await addChain([micStream]) : null;
+        audioStreams = [micStream];
+      } else if (audioMode === 'none') {
+        audioStreams = [];
+      } else if (audioMode === 'capture') {
+        audioStreams = [cardStream || micStream];
       } else if (audioMode === 'system') {
-        captureAudio = await addChain(sysStream ? [sysStream] : (micStream ? [micStream] : []));
-      } else if (audioMode === 'mix') {
-        captureAudio = await addChain([sysStream, micStream].filter(Boolean));
+        audioStreams = capDevice ? [cardStream || micStream] : [sysStream || micStream];
+      } else { // mix
+        audioStreams = capDevice ? [cardStream, micStream] : [sysStream, micStream];
       }
+      // 去空并去重（音频设备相同时只保留一路）
+      audioStreams = audioStreams.filter((s, i) => s && audioStreams.indexOf(s) === i);
+      if (audioStreams.length) captureAudio = await addChain(audioStreams);
       const silent = !captureAudio;
 
       // 最终兜底：没有有效音频时清空残留音轨，按纯视频录制
       if (silent) {
         media.getAudioTracks().forEach(t => { try { media.removeTrack(t); t.stop(); } catch (e) {} });
+        if (capDevice) u.toast('正在后台采集<b>采集卡画面</b>（未取到声音，仅录画面）', 'success', 3000);
+      } else if (capDevice) {
+        u.toast('正在后台采集<b>采集卡画面</b> + ' + (audioMode === 'capture' ? '采集卡声音' : audioMode === 'mix' ? '话筒 + 采集卡声音' : audioMode === 'mic' ? '话筒' : '采集卡声音') + '，无需共享窗口', 'success', 3000);
       } else if (audioMode === 'system') {
         u.toast('正在录制<b>系统声音</b>（数字环回，音质最好）', 'success', 2600);
       } else if (audioMode === 'mix') {
@@ -6737,7 +6868,7 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
       let mr;
       try {
         // 码率 8 Mbps：5 Mbps 对 1080p30 偏紧，画面复杂时压缩伪影会加重黑块感；
-        // 提到 8 Mbps 给编码器足够预算（1 小时录像约 3.6 GB，可接受）
+        // 提到 8 Mbps 给编码器足够预算（2 小时录像约 7.2 GB，可接受）
         const opts = { videoBitsPerSecond: 8000000 };
         if (!silent) opts.audioBitsPerSecond = 128000;
         if (mime) opts.mimeType = mime;
@@ -6749,7 +6880,7 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
         return;
       }
 
-      const rec = { mr, media, micStream, captureAudio, sysStream, chunks: [], mime, started: Date.now(), done: false, stopping: false, blackTimer: null, softChain: this._softChain || null };
+      const rec = { mr, media, micStream, captureAudio, sysStream, cardStream, chunks: [], mime, started: Date.now(), done: false, stopping: false, blackTimer: null, softChain: this._softChain || null };
       mr.ondataavailable = e => {
         if (e.data && e.data.size) rec.chunks.push(e.data);
       };
@@ -6856,7 +6987,7 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
       const elapsed = Date.now() - rec.started;
       if (elapsed >= MAX_MS) {
         this.stop();
-        u.toast('已达到 1 小时录制上限，自动结束并导入视频轨', 'info', 3200);
+        u.toast('已达到 2 小时录制上限，自动结束并导入视频轨', 'info', 3200);
         return;
       }
       let sec = Math.max(0, Math.floor(elapsed / 1000));
@@ -6872,7 +7003,7 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
       btn.innerHTML = on
         ? `<svg><use href="#i-stop"/></svg><span id="rec-label">00:00</span>`
         : `<span class="rec-dot"></span><span id="rec-label">录像</span>`;
-      btn.title = on ? '正在录像（最长 1 小时），再次点击结束并导入视频轨' : '录像（最长 1 小时），再次点击结束并自动导入视频轨';
+      btn.title = on ? '正在录像（最长 2 小时），再次点击结束并导入视频轨' : '录像（最长 2 小时），再次点击结束并自动导入视频轨';
     },
 
     cleanup(rec) {
@@ -6891,6 +7022,7 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
       // 都必须显式停止，否则共享的环回采集不会随录像结束而释放。
       if (rec.captureAudio) rec.captureAudio.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
       if (rec.sysStream && rec.sysStream !== rec.captureAudio) rec.sysStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+      if (rec.cardStream && rec.cardStream !== rec.captureAudio) rec.cardStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
       rec.media.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
       this.rec = null;
       this.setUI(false);
@@ -7901,21 +8033,44 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;cursor
       return new Blob([enc.encode(MAGIC), lenBuf, headBytes, ...data.assets.map(a => a.blob)], { type: 'application/x-scproj' });
     },
 
+    /* 按需切片读取，绝不整文件读入内存：
+       1 小时以上录像的素材可达数 GB，file.arrayBuffer() 会超过单个 ArrayBuffer 上限
+       （约 2GB）而失败或截断，导致重开项目只剩前一段甚至为空。 */
     async parseFile(file) {
-      const buf = await file.arrayBuffer();
       const dec = new TextDecoder();
-      if (dec.decode(new Uint8Array(buf, 0, 8)) !== MAGIC) throw new Error('不是本软件的项目文件');
-      const headLen = new DataView(buf).getUint32(8, true);
-      const data = JSON.parse(dec.decode(new Uint8Array(buf, 12, headLen)));
+      const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      if (dec.decode(head.subarray(0, 8)) !== MAGIC) throw new Error('不是本软件的项目文件');
+      const headLen = new DataView(head.buffer, head.byteOffset).getUint32(8, true);
+      if (!headLen || headLen > 64 * 1024 * 1024) throw new Error('项目头信息异常，文件可能已损坏');
+      let data;
+      try {
+        data = JSON.parse(dec.decode(new Uint8Array(await file.slice(12, 12 + headLen).arrayBuffer())));
+      } catch (e) {
+        throw new Error('项目文件已损坏（头信息无法解析）');
+      }
       data.assets = (data.assets || []).map(a => {
         const b = a.blob || {};
-        a.blob = new Blob([buf.slice(b.offset || 0, (b.offset || 0) + (b.size || 0))], { type: b.type || '' });
+        const start = b.offset || 0;
+        const size = b.size || 0;
+        if (size > 0 && start + size > file.size) {
+          throw new Error('项目文件不完整：素材「' + (a.name || '未命名') + '」数据缺失');
+        }
+        a.blob = file.slice(start, start + size, b.type || '');
         return a;
       });
       return data;
     },
 
+    /* 自动缓存到 IndexedDB：素材过大（>512MB）时跳过，避免把数 GB 数据复制进数据库拖死界面；
+       此时磁盘上的 .scproj 项目文件本身是完整的，重新「打开项目」即可。 */
+    shouldCache(data) {
+      let total = 0;
+      (data.assets || []).forEach(a => { total += (a.blob && a.blob.size) || 0; });
+      return total < 512 * 1024 * 1024;
+    },
+
     async writeDB(data) {
+      if (!this.shouldCache(data)) return;
       try {
         const db = await openDB();
         await idbPut(db, data);
@@ -8595,7 +8750,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;cursor
   const POLL_IDLE = 1800;
   const IDLE_BACKOFF_AFTER = 3;
   const SILENCE_HINT_MS = 15000;   // 聆听这么久仍无字 → 提示设备/音量问题
-  const BUILD_TAG = 'r80';         // 界面显示的构建号，用于确认打包是否用到了最新代码
+  const BUILD_TAG = 'r86';         // 界面显示的构建号，用于确认打包是否用到了最新代码
 
   /* FNV-1a 32 位：用 C# 源码内容决定编译缓存的 DLL 文件名。
      源码不变（仅改界面/其他模块）时始终复用已编译 DLL，避免每次换版本都重新 csc 编译。 */
@@ -8639,6 +8794,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;cursor
     _whisperModel: '',
     _whisperBusy: false,
     _importBusy: false,         // 正在转写导入的音频文件（防止重复点击）
+    _finalizing: false,         // 正处在 stop() 的收尾分段转写阶段（此时可被「开始转写」直接作废接管）
+    _restartPending: false,     // 收尾阶段收到「开始转写」请求，待安全时自动重启
     _summaryBusy: false,        // 正在生成摘要（防止重复点击）
     _whisperChecked: false,
     _whisperOnly: true,
@@ -8797,6 +8954,28 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;cursor
           () => { if (!done) { done = true; clearTimeout(t); res(fallback); } }
         );
       });
+    },
+
+    /* 可被「重新开始」打断的等待：token 一变就立刻返回 null（不再等 PowerShell 自然结束），
+       让旧的分段/精转写循环在下一个 token 检查点立刻退出，界面马上可以开新流程。
+       150ms 轮询只在有在途转写时存在（同时最多一条），开销可忽略。 */
+    _awaitChunk(p, token) {
+      return new Promise(res => {
+        let settled = false;
+        const done = v => { if (!settled) { settled = true; clearInterval(iv); res(v); } };
+        const iv = setInterval(() => { if (token !== this._runToken) done(null); }, 150);
+        Promise.resolve(p).then(done, () => done(null));
+      });
+    },
+
+    /* 尽力立即结束在途的 Qwen 推理进程（sherpa-onnx-offline）。
+       不等待结果：即使桌面命令通道被占用，界面也已通过 _awaitChunk 立即恢复；
+       若通道可用，进程被杀后旧 PowerShell 的 WaitForExit 马上返回，结果因 token 失效被丢弃。 */
+    _killQwenInflight() {
+      try {
+        const ps = "Get-Process -Name 'sherpa-onnx-offline' -ErrorAction SilentlyContinue | Stop-Process -Force";
+        this.invokePowerShell(ps).catch(() => {});
+      } catch (e) {}
     },
 
     /* 生成带时间戳的导出名：优先用分段（精确时间戳）；无分段时按录音总时长给整段文本
@@ -9833,6 +10012,18 @@ ${vcs}
       let mic = null;
       try {
         // 2) 自己取音源
+        if (mode === 'capture') {
+          // 采集卡声音：直接打开采集卡的音频输入，不弹共享框
+          const dev = await FC.recorder.pickCaptureAudioDevice();
+          if (!dev) return false;
+          mic = await FC.recorder._openAudioDevice(dev.deviceId);
+          if (!mic || !mic.getAudioTracks().length) throw new Error('no card audio');
+          this._feedStream = new MediaStream([mic.getAudioTracks()[0]]);
+          this._ownMicStream = mic;
+          this._audioModeLabel = '采集卡声音';
+          this._micStartTs = Date.now();
+          return true;
+        }
         if (mode === 'mic' || mode === 'mix') {
           if (typeof md.getUserMedia !== 'function') return false;
           mic = await md.getUserMedia({ audio: true });
@@ -10196,7 +10387,9 @@ ${vcs}
         this.listening = false;
         const why = audioMode === 'system'
           ? '未能获取系统声音：请在共享时勾选「共享系统音频」并选择「整个屏幕」，或把「音源」改为「话筒」。'
-          : '无法启动麦克风采集：请在系统设置中允许麦克风权限，并点击页面任意位置后重试。';
+          : audioMode === 'capture'
+            ? '未能获取采集卡声音：请确认采集卡已连接，或在「音源」中改为「话筒」。'
+            : '无法启动麦克风采集：请在系统设置中允许麦克风权限，并点击页面任意位置后重试。';
         this.setStatus(why, 'error');
         try { u.toast('语音转写：' + why, 'error', 6000); } catch (e) {}
         this.syncBtn();
@@ -10294,19 +10487,25 @@ ${vcs}
         "$ec = -99",
         "$err = ''",
         "$seg = " + (segMode ? '$true' : '$false'),
+        // 仅在「仍在录音」时降低进程优先级；收尾/导入阶段录音已停，全速推理
+        "$low = " + ((segMode && this.listening) ? '$true' : '$false'),
         "$cf = Join-Path $mdir 'conv_frontend.onnx'",
         "$en = Join-Path $mdir 'encoder.int8.onnx'",
         "$de = Join-Path $mdir 'decoder.int8.onnx'",
         "$tk = Join-Path $mdir 'tokenizer'",
         (segMode
-          ? "$nth = [int][Math]::Floor([Math]::Max(1, [Environment]::ProcessorCount / 2)); if ($nth -lt 1) { $nth = 1 }"
-          // 整段精转写时录音已停止、系统空闲，吃满全部逻辑核加速推理（推理非主瓶颈，但能再压一截）
+          // 录音中：留 1 个逻辑核给采集与界面，避免推理抢资源导致断音；
+          // 录音已停止（收尾分段/导入音频）：吃满全部逻辑核，推理全速（原来只用一半核，浪费了多核机器）。
+          ? (this.listening
+            ? "$nth = [int][Math]::Max(1, [Environment]::ProcessorCount - 1)"
+            : "$nth = [int][Math]::Max(1, [Environment]::ProcessorCount)")
+          // 整段精转写时录音已停止、系统空闲，吃满全部逻辑核加速推理
           : "$nth = [int][Math]::Max(1, [Environment]::ProcessorCount)"),
         // Qwen3-ASR 模型上限 max_total_len=512（约 38 秒音频），超过会被截断、只吐 "language"。
         // 这里把 > 25 秒的输入在 PowerShell 侧一次性切成 <= 25 秒片段，逐段喂 sherpa 再拼接；
         // $wav 保留原始整段，供下方 LEVEL 诊断读真实时长/峰值/采样率。
         "$qseg=@(); foreach ($w in @($wavs)) { $ql=0; try { $ql=(Get-Item -LiteralPath $w).Length } catch {}; $qts=[int][Math]::Max(0,($ql-44)/2); if ($qts -le 400000) { $qseg+=$w; continue }; try { $qb=[IO.File]::ReadAllBytes($w); $qh=New-Object byte[] 44; [Array]::Copy($qb,0,$qh,0,44); for ($qs=0; $qs -lt $qts; $qs+=400000) { $qe=[Math]::Min($qs+400000,$qts); $qt=($qe-$qs)*2; $qd=New-Object byte[] (44+$qt); [Array]::Copy($qh,0,$qd,0,44); [Array]::Copy([BitConverter]::GetBytes([int](36+$qt)),0,$qd,4,4); [Array]::Copy([BitConverter]::GetBytes([int]$qt),0,$qd,40,4); [Array]::Copy($qb,44+($qs*2),$qd,44,$qt); $qp=Join-Path $env:TEMP ('fc-stt-qseg-'+$qs+'-'+[IO.Path]::GetFileName($w)); [IO.File]::WriteAllBytes($qp,$qd); $qseg+=$qp } } catch { $qseg+=$w } }; if ($qseg.Count -gt 0) { $wavs=$qseg }",
-        "if (-not (Test-Path -LiteralPath $exe)) { $err = '未找到 sherpa-onnx-offline.exe: ' + $exe } elseif (-not (Test-Path -LiteralPath $en)) { $err = '未找到模型文件: ' + $en } elseif (-not (Test-Path -LiteralPath $wav)) { $err = '未找到录音: ' + $wav } elseif ((New-Object IO.FileInfo($wav)).Length -lt 32044) { $ec = -97; $err = '录音不足 1 秒（实际约 ' + [int]((New-Object IO.FileInfo($wav)).Length / 32000) + ' 秒），已跳过转写' } else { $t0 = [DateTime]::UtcNow; try { $qa = @(('--qwen3-asr-conv-frontend=' + $cf), ('--qwen3-asr-encoder=' + $en), ('--qwen3-asr-decoder=' + $de), ('--qwen3-asr-tokenizer=' + $tk), '--qwen3-asr-max-new-tokens=512', ('--num-threads=' + $nth)); $qa += $wavs; $p = Start-Process -FilePath $exe -ArgumentList $qa -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError $errf; if ($seg) { try { $p.PriorityClass = [System.Diagnostics.ProcessPriorityClass]::BelowNormal } catch {} }; $p.WaitForExit(); $ec = $p.ExitCode; $t1 = [DateTime]::UtcNow } catch { $err = $_.Exception.Message; $ec = -98 } }",
+        "if (-not (Test-Path -LiteralPath $exe)) { $err = '未找到 sherpa-onnx-offline.exe: ' + $exe } elseif (-not (Test-Path -LiteralPath $en)) { $err = '未找到模型文件: ' + $en } elseif (-not (Test-Path -LiteralPath $wav)) { $err = '未找到录音: ' + $wav } elseif ((New-Object IO.FileInfo($wav)).Length -lt 32044) { $ec = -97; $err = '录音不足 1 秒（实际约 ' + [int]((New-Object IO.FileInfo($wav)).Length / 32000) + ' 秒），已跳过转写' } else { $t0 = [DateTime]::UtcNow; try { $qa = @(('--qwen3-asr-conv-frontend=' + $cf), ('--qwen3-asr-encoder=' + $en), ('--qwen3-asr-decoder=' + $de), ('--qwen3-asr-tokenizer=' + $tk), '--qwen3-asr-max-new-tokens=512', ('--num-threads=' + $nth)); $qa += $wavs; $p = Start-Process -FilePath $exe -ArgumentList $qa -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError $errf; if ($low) { try { $p.PriorityClass = [System.Diagnostics.ProcessPriorityClass]::BelowNormal } catch {} }; $p.WaitForExit(); $ec = $p.ExitCode; $t1 = [DateTime]::UtcNow } catch { $err = $_.Exception.Message; $ec = -98 } }",
         "$txt = ''",
         "try { if (Test-Path -LiteralPath $out) { $sb = New-Object System.Text.StringBuilder; foreach ($ln in [IO.File]::ReadAllLines($out, [Text.Encoding]::UTF8)) { $t = $ln.Trim(); if (-not $t) { continue }; if ($t -match '\\.wav:\\s*(.*)$') { $t = $matches[1].Trim() }; if (-not $t) { continue }; if ($t.StartsWith('{')) { $ok=$false; try { $o = $t | ConvertFrom-Json; if ($o.text) { [void]$sb.Append(([string]$o.text).Trim()) }; $ok=$true } catch {}; if ($ok) { continue } }; if ($t -match '^[0-9.]+ -- [0-9.]+:\\s*(.*)$') { [void]$sb.Append($matches[1].Trim()); continue }; if ($t -match '=') { continue }; if ($t -match '^(Creating|Recognizer|Started|Reading|VadModelConfig|OfflineRecognizerConfig)') { continue }; if ($t -match '[\\u4e00-\\u9fff]') { [void]$sb.Append($t) } }; $txt = $sb.ToString() } } catch {}",
         // 多读回 WAV 头的采样率/声道/位深：确认喂给 Qwen 的就是 16k/单声道/16bit。
@@ -10587,7 +10786,7 @@ ${vcs}
       } catch (e) { return ''; }
     },
 
-    /* 转写单段 [s0,s1)：切 wav → Qwen（半核、BelowNormal、自动删 temp wav）→ 追加文字并实时渲染。
+    /* 转写单段 [s0,s1)：切 wav → Qwen（录音中留 1 核+降优先级，收尾全核全速）→ 追加文字并实时渲染。
        segMode 会在每次运行后删掉输入 wav，故重试时重新切片。 */
     async _liveRunChunk(s0, s1, token) {
       if (!this._whisperExe) { try { await this._checkWhisper(true); } catch (e) {} }
@@ -10601,8 +10800,10 @@ ${vcs}
           path = await this._sliceMemoryToWav(s0, s1);
         }
         if (!path) return false;
+        // 切片期间可能已被「开始转写」作废：此时直接退出，不再起一个新的推理进程
+        if (token !== this._runToken) return false;
         try {
-          await this._withTimeout(this.invokePowerShell(this._whisperRunScript(path, true)), 240000, null);
+          await this._withTimeout(this._awaitChunk(this.invokePowerShell(this._whisperRunScript(path, true)), token), 240000, null);
           if (token !== this._runToken) return false;
           const raw = await this._readWhisperResult();
           const parsed = this._parseWhisperRaw(raw);
@@ -10649,6 +10850,84 @@ ${vcs}
       this.finalText = s;
       this.interimText = '';
       try { this.render(); } catch (e) {}
+    },
+
+    /* 批量分段转写：把所有待转分段交给同一个 sherpa 进程，模型只加载一次、各段复用。
+       说明：sherpa-onnx-offline.exe 是命令行程序（跑完即退出，没有服务/交互模式），无法真正常驻；
+       但同一进程可连续解码多个 wav，把「每段一次模型加载」变成「整批一次模型加载」，
+       这正是多核不提速的主因（每段都在重复加载 ~940MB 模型）。
+       任一步失败返回 false，由调用方回退到逐段转写，保证功能不降级。 */
+    async _transcribeChunksBatch(chunks, token) {
+      if (!chunks || !chunks.length) return true;
+      const paths = [];
+      for (const c of chunks) {
+        if (token !== this._runToken) return false;
+        let p = '';
+        try { p = await this._sliceMemoryToWav(c.s0, c.s1); } catch (e) { p = ''; }
+        if (!p) return false;
+        paths.push(p);
+      }
+      if (token !== this._runToken) return false;
+      const n = paths.length;
+      await this._withTimeout(
+        this._awaitChunk(this.invokePowerShell(this._whisperBatchScript(paths)), token),
+        Math.min(900000, 120000 + n * 90000), null);
+      if (token !== this._runToken) return false;
+      const texts = await this._readBatchResults(n);
+      if (!texts) return false;              // 结果拆分失败 → 回退逐段
+      const live = this._live;
+      for (let i = 0; i < n; i++) {
+        const t = String(texts[i] || '').trim();
+        const degenerate = !!(t && !/[一-龥]/.test(t) && !/\s/.test(t) && t.length <= 20);
+        if (t && !degenerate) live.texts.push(t);
+        live.done = chunks[i].s1;            // 静音段也推进进度，与逐段行为一致
+        this._applyLiveText();
+      }
+      return true;
+    },
+
+    /* 在既有 _whisperRunScript 之后追加「按输入文件拆分识别结果」：
+       基础脚本保持原样（已验证），这里只多读一次它的 stdout，把每段文字写到
+       %TEMP%\fc-stt-bres-<i>.txt（静音段为空文件），供 JS 逐段取回。 */
+    _whisperBatchScript(paths) {
+      const q = s => "'" + String(s == null ? '' : s).replace(/'/g, "''") + "'";
+      const base = this._whisperRunScript(paths, true);
+      const split = [
+        "$wavs2 = @(" + paths.map(q).join(',') + ")",
+        "$out2 = Join-Path $env:TEMP 'fc-stt-qwen-stdout.txt'",
+        "$texts = @(); for ($i = 0; $i -lt $wavs2.Count; $i++) { $texts += ''; Remove-Item -LiteralPath (Join-Path $env:TEMP ('fc-stt-bres-' + $i + '.txt')) -Force -ErrorAction SilentlyContinue }",
+        "$cur = -1; $matched = 0",
+        "try { foreach ($ln in [IO.File]::ReadAllLines($out2, [Text.Encoding]::UTF8)) { $t = $ln.Trim(); if (-not $t) { continue }; if ($t -match '\\.wav:\\s*(.*)$') { $body = $matches[1].Trim(); $leaf = ''; try { $leaf = [IO.Path]::GetFileName($t.Substring(0, $t.IndexOf('.wav:'))) } catch {}; for ($i = 0; $i -lt $wavs2.Count; $i++) { if ($leaf -eq [IO.Path]::GetFileNameWithoutExtension($wavs2[$i])) { $cur = $i; $matched++; break } }; $t = $body }; if (-not $t) { continue }; if ($t.StartsWith('{')) { $ok = $false; try { $o = $t | ConvertFrom-Json; if ($o.text) { $t = ([string]$o.text).Trim() }; $ok = $true } catch {}; if (-not $ok) { continue } }; if ($t -match '^[0-9.]+ -- [0-9.]+:\\s*(.*)$') { $t = $matches[1].Trim() }; if (-not $t) { continue }; if ($t -match '=') { continue }; if ($t -match '^(Creating|Recognizer|Started|Reading|VadModelConfig|OfflineRecognizerConfig)') { continue }; if ($cur -ge 0 -and $t -match '[\\u4e00-\\u9fff]') { $texts[$cur] = [string]$texts[$cur] + $t } } } catch {}",
+        "if ($matched -gt 0) { for ($i = 0; $i -lt $wavs2.Count; $i++) { [IO.File]::WriteAllText((Join-Path $env:TEMP ('fc-stt-bres-' + $i + '.txt')), [string]$texts[$i], (New-Object Text.UTF8Encoding($false))) } }",
+        "'BATCH-SPLIT'"
+      ];
+      return base + '; ' + split.join('; ');
+    },
+
+    /* 一次 PowerShell 调用取回全部批量结果（base64 逐段编码，避免中文/换行被截断）。
+       全部结果文件都不存在时返回 null（表示拆分没执行，需要回退逐段）。 */
+    async _readBatchResults(n) {
+      try {
+        const ps = "$r = @(); for ($i = 0; $i -lt " + n + "; $i++) { $p = Join-Path $env:TEMP ('fc-stt-bres-' + $i + '.txt'); if (Test-Path -LiteralPath $p) { $r += ($i.ToString() + '|' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($p))) } else { $r += ($i.ToString() + '|~MISSING') } }; $r -join [string][char]10";
+        const out = String((await this.invokePowerShell(ps)) || '').trim();
+        if (!out) return null;
+        const texts = new Array(n).fill('');
+        let found = 0;
+        for (const line of out.split(/\r?\n/)) {
+          const m = /^(\d+)\|(.*)$/.exec(line.trim());
+          if (!m) continue;
+          const i = parseInt(m[1], 10);
+          if (!(i >= 0 && i < n)) continue;
+          if (m[2] === '~MISSING') continue;
+          found++;
+          try {
+            const bin = atob(m[2]);
+            const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+            texts[i] = new TextDecoder('utf-8').decode(bytes);
+          } catch (e) { texts[i] = ''; }
+        }
+        return found ? texts : null;
+      } catch (e) { return null; }
     },
 
     /* 导入音频文件 → 自动转写。
@@ -10704,12 +10983,23 @@ ${vcs}
         const total = i16.length;
         const n = Math.max(1, Math.ceil(total / WINDOW));
         this._recDurSec = Math.round(total / 16000);
-        for (let i = 0, s0 = 0; s0 < total; i++, s0 += WINDOW) {
+        let doneBatch = false;
+        if (n > 1) {
+          // 多段：整批一次模型加载（比逐段省去 (n-1) 次模型加载）
+          const pending = [];
+          for (let s0 = 0; s0 < total; s0 += WINDOW) pending.push({ s0, s1: Math.min(s0 + WINDOW, total) });
+          this.setStatus('正在批量转写导入音频：共 ' + n + ' 段（模型仅加载一次，各段复用）…', '');
+          doneBatch = await this._transcribeChunksBatch(pending, token);
           if (token !== this._runToken) return;
-          const s1 = Math.min(s0 + WINDOW, total);
-          this.setStatus('正在转写导入音频：第 ' + (i + 1) + ' / ' + n + ' 段（' +
-            Math.round(Math.min(s1, total) / 16000) + ' / ' + this._recDurSec + ' 秒）…', '');
-          await this._liveRunChunk(s0, s1, token);
+        }
+        if (!doneBatch) {
+          for (let i = 0, s0 = 0; s0 < total; i++, s0 += WINDOW) {
+            if (token !== this._runToken) return;
+            const s1 = Math.min(s0 + WINDOW, total);
+            this.setStatus('正在转写导入音频：第 ' + (i + 1) + ' / ' + n + ' 段（' +
+              Math.round(Math.min(s1, total) / 16000) + ' / ' + this._recDurSec + ' 秒）…', '');
+            await this._liveRunChunk(s0, s1, token);
+          }
         }
         this._applyLiveText();
         const chars = (this.finalText || '').replace(/\s/g, '').length;
@@ -10832,14 +11122,26 @@ ${vcs}
       const live = this._live;
       if (!live) return;
       const WINDOW = 16000 * 25;
-      const chunks = Math.max(1, Math.ceil(total / WINDOW));
+      const total_chunks = Math.max(1, Math.ceil(total / WINDOW));
+      // 待转分段清单（实时阶段已转完的不重复）
+      const pending = [];
+      for (let s0 = live.done; s0 < total - 16000 + 1; s0 += WINDOW) {
+        pending.push({ s0, s1: Math.min(s0 + WINDOW, total) });
+      }
+      if (pending.length > 1) {
+        // 多段：整批交给同一个推理进程，模型只加载一次（此前每段都重载 ~940MB 模型）
+        this.setStatus('正在批量转写 ' + pending.length + ' 段（模型仅加载一次，各段复用）…', '');
+        const ok = await this._transcribeChunksBatch(pending, token);
+        if (ok || token !== this._runToken) return;
+        this.setStatus('批量转写未完成，改为逐段转写…', '');
+      }
       let idx = Math.floor(live.done / WINDOW);
       while (live.done < total - 16000 + 1) {
         if (token !== this._runToken) return;
         const s0 = live.done;
         const s1 = Math.min(s0 + WINDOW, total);
         idx++;
-        this.setStatus('正在转写第 ' + idx + ' / ' + chunks + ' 段（约 ' + Math.round((total - s0) / 16000) + ' 秒音频待转）…', '');
+        this.setStatus('正在转写第 ' + idx + ' / ' + total_chunks + ' 段（约 ' + Math.round((total - s0) / 16000) + ' 秒音频待转）…', '');
         const ok = await this._liveRunChunk(s0, s1, token);
         if (!ok) break;
       }
@@ -11040,7 +11342,8 @@ ${vcs}
         let txt = '', lv = null, attempt = 0;
         for (; attempt < 2; attempt++) {
           if (attempt > 0) this.setStatus('首次转写结果异常，正在重试（模型已加载，本次较快）…', '');
-          const rr = await this._withTimeout(this.invokePowerShell(this._whisperRunScript(wav)), 900000, null);
+          const rr = await this._withTimeout(this._awaitChunk(this.invokePowerShell(this._whisperRunScript(wav)), token), 900000, null);
+          if (token !== this._runToken) return;
           if (rr === null) { this.setStatus('Qwen 转写超时（录音过长或模型过慢），请缩短录音后重试。', 'error'); return; }
           const raw = await this._readWhisperResult();
           if (token !== this._runToken) return;
@@ -11483,7 +11786,26 @@ ${vcs}
     },
 
     async start() {
-      if (this.listening || this._stopping) return;
+      if (this.listening) return;
+      // 有上一轮在跑（收尾分段 / 导入音频 / 整段精转写）：尽力立刻杀掉在途 Qwen 进程；
+      // 同时 _awaitChunk 会让旧循环的等待立即返回，不再卡住新流程。
+      if (this._stopping || this._importBusy || this._whisperBusy) this._killQwenInflight();
+      // 上一轮还在收尾（停止录音后的分段转写）时，单击「开始转写」要立即接管：
+      // token 一变，旧的分段/精转写循环会在检查点退出，结果丢弃、不再刷新状态。
+      if (this._stopping) {
+        if (this._finalizing) {
+          // 只剩最后的分段转写：直接作废并立即开新流程（下方统一递增 token）
+          this._stopping = false;
+          this._finalizing = false;
+          this.setStatus('已停止上一轮转写，正在开始新的转写…', '');
+        } else {
+          // 还在停采/回收 worker：先作废旧循环，等收尾完成后再自动开始，避免误杀新 worker
+          this._runToken = (this._runToken || 0) + 1;
+          this._restartPending = true;
+          this.setStatus('正在停止上一轮转写，随后立即开始新的转写…', '');
+          return;
+        }
+      }
       // 重新开始前立刻作废旧的分段/精转写循环：_runToken 一变，_finalizeChunks、
       // _liveRunChunk、_refineWithWhisper 等在各自检查点即退出，当前段结果丢弃、
       // 不再刷新“正在转写第 X/Y 段”，避免与新流程互相覆盖状态。
@@ -11532,9 +11854,16 @@ ${vcs}
         }
         this._workerPromise = null;
         this._engineActive = null;
-        await this._finalizeStt();
+        this._finalizing = true;
+        try { await this._finalizeStt(); }
+        finally { this._finalizing = false; }
       } finally {
         this._stopping = false;
+        // 收尾期间用户点过「开始转写」：收尾一结束立刻按新流程重启
+        if (this._restartPending) {
+          this._restartPending = false;
+          setTimeout(() => { try { this.start(); } catch (e) {} }, 0);
+        }
       }
     },
 
@@ -11910,6 +12239,7 @@ ${vcs}
       this.updateEmpty();
       this.setSideTab('media');
       this.initAudioSource();
+      this.initCaptureSource();
       this.initSttImport();
 
       const vol = $('master-volume');
@@ -12070,8 +12400,12 @@ ${vcs}
       $('btn-play').addEventListener('click', () => this.togglePlay());
       $('btn-present').addEventListener('click', () => FC.present.toggle());
       $('btn-record').addEventListener('click', () => {
-        if (FC.recorder.isRecording()) FC.recorder.stop();
-        else FC.recorder.start();
+        if (FC.recorder.isRecording()) { FC.recorder.stop(); return; }
+        this.openRecModal();
+      });
+      $('btn-rec-start').addEventListener('click', () => {
+        this.closeModal();
+        FC.recorder.start();
       });
       $('btn-stt').addEventListener('click', () => this.openSTT());
       $('btn-to-start').addEventListener('click', () => player.seek(0, true));
@@ -12894,8 +13228,15 @@ ${vcs}
         list.forEach(s => { if (s.value !== v) s.value = v; });
         const busy = !!(FC.recorder.rec || (FC.stt && FC.stt.listening));
         const suffix = busy ? '（本次录像/转写结束后生效）' : '';
-        if (v === 'system' || v === 'mix') {
-          u.toast('已选「' + (v === 'mix' ? '话筒+系统声音' : '系统声音') + '」：开始时请在共享框选择「整个屏幕」并勾选「共享系统音频」' + suffix + '。', 'info', 6000);
+        const capMode = !!(FC.recorder.getCaptureDevice && FC.recorder.getCaptureDevice());
+        if (v === 'capture') {
+          u.toast('声音来源已设为「采集卡声音」' + suffix + '：录像时直接采集采集卡音频，不弹共享框。', 'info', 4200);
+        } else if (v === 'system' || v === 'mix') {
+          if (capMode) {
+            u.toast('已选「' + (v === 'mix' ? '话筒+采集卡声音' : '采集卡声音') + '」：采集卡模式下无需共享屏幕。' + suffix, 'info', 5000);
+          } else {
+            u.toast('已选「' + (v === 'mix' ? '话筒+系统声音' : '系统声音') + '」：开始时请在共享框选择「整个屏幕」并勾选「共享系统音频」' + suffix + '。', 'info', 6000);
+          }
         } else {
           u.toast('声音来源已设为「' + (v === 'mic' ? '话筒' : '关闭') + '」' + suffix + '。', 'info', 3600);
         }
@@ -12904,6 +13245,88 @@ ${vcs}
       list.forEach(s => {
         s.value = cur;
         s.addEventListener('change', () => apply(s.value));
+      });
+    },
+
+    /* 单击「录像」先弹出设置框：选择画面来源（屏幕/窗口 或 采集卡）后再开始。
+       采集卡选项由 initCaptureSource 动态填充。 */
+    openRecModal() {
+      this.updateRecSrcNote();
+      this.openModal('rec-modal');
+      if (this._refreshCaptureList) this._refreshCaptureList(true);
+    },
+
+    updateRecSrcNote() {
+      const sel = $('capture-source'), note = $('rec-src-note');
+      if (!sel || !note) return;
+      note.textContent = sel.value === 'screen'
+        ? '开始后会弹出共享对话框，请选择「整个屏幕」并勾选「共享系统音频」（若需要系统声音）。'
+        : '将后台直接采集该设备画面，不弹出共享窗口；录像期间请勿拔下采集卡。';
+    },
+
+    /* 录像画面来源：屏幕/窗口 或 已连接的采集卡（HDMI/USB 采集设备）。
+       采集卡模式后台 getUserMedia 采集，不弹共享窗口。 */
+    async initCaptureSource() {
+      const sel = $('capture-source');
+      if (!sel || !FC.recorder || !FC.recorder.listVideoInputs) return;
+      const labelOf = d => (/hdmi|采集|capture|elgato|avermedia|圆刚/i.test(d.label || '')
+        ? 'HDMI采集卡' : '视频设备') + (d.label ? '（' + d.label + '）' : '');
+      const fill = list => {
+        const saved = FC.recorder.getCaptureDevice();
+        sel.innerHTML = '<option value="screen">屏幕 / 窗口（共享）</option>' +
+          list.map(d => '<option value="' + u.escape(d.deviceId) + '">' + u.escape('采集卡：' + labelOf(d)) + '</option>').join('');
+        sel.value = list.some(d => d.deviceId === saved) ? saved : 'screen';
+        if (sel.value === 'screen' && saved) FC.recorder.setCaptureDevice('');
+        this.updateRecSrcNote();
+      };
+      let unlocked = false;
+      const refresh = async unlock => {
+        const list = await FC.recorder.listVideoInputs(!!unlock);
+        fill(list);
+        this.syncAudioOptions();
+      };
+      this._refreshCaptureList = refresh;
+      await refresh(false);
+      const unlock = async () => {
+        if (unlocked) return;
+        unlocked = true;
+        await refresh(true);
+      };
+      sel.addEventListener('pointerdown', unlock);
+      sel.addEventListener('focus', unlock);
+      sel.addEventListener('change', () => {
+        if (FC.recorder.isRecording && FC.recorder.isRecording()) {
+          sel.value = FC.recorder.getCaptureDevice() || 'screen';
+          u.toast('录像中不能切换画面来源', 'info', 2600);
+          return;
+        }
+        FC.recorder.setCaptureDevice(sel.value === 'screen' ? '' : sel.value);
+        this.syncAudioOptions();
+        this.updateRecSrcNote();
+      });
+      try {
+        navigator.mediaDevices.addEventListener('devicechange', () => refresh(unlocked));
+      } catch (e) {}
+      this.syncAudioOptions();
+    },
+
+    /* 选采集卡时，音源下拉追加「采集卡声音」；切回屏幕时移除并回退话筒 */
+    syncAudioOptions() {
+      const on = !!(FC.recorder.getCaptureDevice && FC.recorder.getCaptureDevice());
+      ['audio-source', 'stt-audio-source'].forEach(id => {
+        const s = $(id);
+        if (!s) return;
+        const existing = s.querySelector('option[value="capture"]');
+        if (on && !existing) {
+          const o = document.createElement('option');
+          o.value = 'capture';
+          o.textContent = id === 'stt-audio-source' ? '采集卡声音' : '音源：采集卡声音';
+          const none = s.querySelector('option[value="none"]');
+          s.insertBefore(o, none || null);
+        } else if (!on && existing) {
+          if (s.value === 'capture') { s.value = 'mic'; FC.recorder.setAudioSource('mic'); }
+          existing.remove();
+        }
       });
     },
 
