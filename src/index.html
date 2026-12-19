@@ -2253,7 +2253,7 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
             <span>朗读者</span>
             <button class="tts-link" id="btn-tts-refresh" type="button">刷新</button>
           </div>
-          <select id="tts-voice"><option value="">正在检测桌面环境…</option></select>
+          <select id="tts-voice" disabled=""><option value="">正在检测桌面环境…</option></select>
 
           <div class="tts-range">
             <span>语速</span>
@@ -3337,7 +3337,10 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
           v.onloadedmetadata = null; v.onerror = null;
           if (ok) resolve(v); else reject(val);
         };
-        const to = setTimeout(() => done(false, mkErr(-1, '视频加载超时（20 秒）')), 20000);
+        // 数 GB 的长时间录像（>1 小时）解析元数据很慢，固定 20 秒会在机器繁忙时误判超时，
+        // 表现为“2 小时录像自动结束后无法导入视频”。按体积放宽，最长 180 秒。
+        const toMs = Math.min(180000, 20000 + Math.floor((file.size || 0) / 1048576) * 120);
+        const to = setTimeout(() => done(false, mkErr(-1, '视频加载超时（' + Math.round(toMs / 1000) + ' 秒）')), toMs);
         v.onloadedmetadata = () => done(true, v);
         v.onerror = () => {
           const me = v.error;
@@ -7010,7 +7013,9 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
       // 若本次录像自动启动了语音转文字，结束录像时一并停止（不影响用户手动开启的转写）
       if (this._sttAutoStarted) {
         this._sttAutoStarted = false;
-        try { if (FC.stt) FC.stt.stop(); } catch (e) {}
+        // 不立刻停：2 小时录像收尾时积压的分段转写会吃满 CPU，导致数 GB 录像的元数据加载超时、
+        // 视频导入失败。先只做标记，等 finish 里视频导入完成后再停转写。
+        rec._sttStopPending = true;
       }
       clearInterval(this.timer);
       this.timer = null;
@@ -7035,32 +7040,56 @@ kbd { font-family: inherit; font-size: 13px; background: rgb(25, 31, 40); border
       const chunks = rec.chunks;
       const type = rec.mr.mimeType || rec.mime || 'video/webm';
       this.cleanup(rec);
+      const stopPendingStt = () => {
+        if (!rec._sttStopPending) return;
+        rec._sttStopPending = false;
+        try { if (FC.stt) FC.stt.stop(); } catch (e) {}
+      };
       const blob = new Blob(chunks, { type });
       if (!blob.size) {
         u.toast('录像没有采集到画面', 'error', 3000);
+        stopPendingStt();
         return;
       }
       const ext = /mp4/i.test(type) ? 'mp4' : 'webm';
       const d = new Date();
       const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}_${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}${String(d.getSeconds()).padStart(2, '0')}`;
       const file = new File([blob], `录像_${stamp}.${ext}`, { type });
+      console.log('[rec] 录像完成：' + (blob.size / 1048576).toFixed(1) + 'MB，' + chunks.length + ' 个分片，时长约 ' + Math.round(elapsed) + ' 秒');
       u.toast('录像完成，正在导入视频轨…', 'info', 2800);
       try {
-        const asset = await store.addFile(file, { durationHint: elapsed });
-        if (FC.app && FC.app.addAssetToTimeline) FC.app.addAssetToTimeline(asset.id, true);
-        u.toast('录像已导入视频轨', 'success', 2400);
-      } catch (err) {
-        u.toast('录像导入失败：' + ((err && err.message) || err), 'error', 6000);
-        // 自动导出原始录像，便于用系统播放器区分“文件损坏”还是“解码器缺失”
+        let asset = null;
+        let err = null;
         try {
-          console.log('[rec] 导入失败，chunks=' + chunks.length + '，首片大小=' + (chunks[0] ? chunks[0].size : 0) + '，总大小=' + blob.size);
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url; a.download = file.name;
-          document.body.appendChild(a); a.click();
-          setTimeout(() => { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 2000);
-          u.toast('已导出原始录像文件「' + file.name + '」。请用系统播放器（如 PotPlayer）打开：能播放=解码器问题，不能播放=录像文件不完整。', 'info', 8000);
-        } catch (e) {}
+          asset = await store.addFile(file, { durationHint: elapsed });
+        } catch (e) {
+          err = e;
+          // 长时间录像常见失败原因：自动转写积压的分段转写吃满 CPU，导致数 GB 文件元数据加载超时。
+          // 先停掉自动转写释放 CPU，稍等片刻再重试一次。
+          if (rec._sttStopPending) {
+            stopPendingStt();
+            await new Promise(r => setTimeout(r, 800));
+            try { asset = await store.addFile(file, { durationHint: elapsed }); err = null; } catch (e2) { err = e2; }
+          }
+        }
+        if (asset) {
+          if (FC.app && FC.app.addAssetToTimeline) FC.app.addAssetToTimeline(asset.id, true);
+          u.toast('录像已导入视频轨', 'success', 2400);
+        } else {
+          u.toast('录像导入失败：' + ((err && err.message) || err), 'error', 6000);
+          // 自动导出原始录像，便于用系统播放器区分“文件损坏”还是“解码器缺失”
+          try {
+            console.log('[rec] 导入失败，chunks=' + chunks.length + '，首片大小=' + (chunks[0] ? chunks[0].size : 0) + '，总大小=' + blob.size);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = file.name;
+            document.body.appendChild(a); a.click();
+            setTimeout(() => { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+            u.toast('已导出原始录像文件「' + file.name + '」。请用系统播放器（如 PotPlayer）打开：能播放=解码器问题，不能播放=录像文件不完整。', 'info', 8000);
+          } catch (e) {}
+        }
+      } finally {
+        stopPendingStt();
       }
     }
   };
@@ -8750,7 +8779,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;cursor
   const POLL_IDLE = 1800;
   const IDLE_BACKOFF_AFTER = 3;
   const SILENCE_HINT_MS = 15000;   // 聆听这么久仍无字 → 提示设备/音量问题
-  const BUILD_TAG = 'r86';         // 界面显示的构建号，用于确认打包是否用到了最新代码
+  const BUILD_TAG = 'r87';         // 界面显示的构建号，用于确认打包是否用到了最新代码
 
   /* FNV-1a 32 位：用 C# 源码内容决定编译缓存的 DLL 文件名。
      源码不变（仅改界面/其他模块）时始终复用已编译 DLL，避免每次换版本都重新 csc 编译。 */
