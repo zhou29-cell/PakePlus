@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图文取字 · 图片 / PDF 中文文字提取</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">字</div>
+    <div class="brand-text">
+      <h1>图文取字</h1>
+      <p>从图片、PDF 中提取中文文字，提取结果可直接编辑</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <label class="field">
+      <span>识别语言</span>
+      <select id="langSelect">
+        <option value="chi_sim+eng" selected>中文 + 英文</option>
+        <option value="chi_sim">仅中文</option>
+        <option value="eng">仅英文</option>
+      </select>
+    </label>
+    <label class="switch" title="去掉识别结果里中文字之间的多余空格，并把半角逗号、冒号等换成中文标点">
+      <input type="checkbox" id="tidyToggle" checked>
+      <span>整理中文格式</span>
+    </label>
+    <button class="btn primary" id="openBtn">打开图片 / PDF</button>
+    <input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" hidden>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="pane">
+    <div class="pane-head">
+      <h2>原稿预览</h2>
+      <span class="muted" id="docMeta">尚未打开文件</span>
+    </div>
+    <div class="pane-body scroll" id="previewScroll">
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-inner">
+          <div class="drop-icon">＋</div>
+          <p class="drop-title">把图片或 PDF 拖到这里</p>
+          <p class="drop-sub">也可以点击右上角「打开图片 / PDF」，或按 Ctrl+V 粘贴剪贴板中的图片</p>
+          <p class="drop-tags"><span>JPG</span><span>PNG</span><span>WEBP</span><span>BMP</span><span>PDF</span></p>
+        </div>
+      </div>
+      <div class="preview-list" id="previewList"></div>
+    </div>
+  </section>
+
+  <section class="pane">
+    <div class="pane-head text-head">
+      <h2>识别文本<small id="totalInfo"></small></h2>
+      <div class="pane-tools">
+        <button class="btn" id="selectAllBtn" title="选中当前页全部文字">全选</button>
+        <button class="btn" id="copyBtn" title="复制选中的文字；未选中时复制整页">复制</button>
+        <button class="btn" id="cutBtn" title="剪切选中的文字">剪切</button>
+        <button class="btn" id="pasteBtn" title="把剪贴板内容粘贴到光标处">粘贴</button>
+        <button class="btn" id="copyAllBtn" title="复制全部页面的文字">复制全文</button>
+        <button class="btn" id="exportBtn" title="导出为 TXT 文件">导出 TXT</button>
+      </div>
+    </div>
+    <div class="pane-body scroll" id="textScroll">
+      <div class="empty-hint" id="emptyHint">
+        <p>提取出的文字会出现在这里</p>
+        <p class="muted">每个页面一个独立文本框，可直接修改；用鼠标或 Shift+方向键选择文字后，可剪切、复制、粘贴</p>
+      </div>
+      <div id="pageTexts"></div>
+    </div>
+    <div class="statusbar">
+      <span id="statusText">就绪</span>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <span class="muted" id="selInfo"></span>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
