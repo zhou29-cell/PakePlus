@@ -66,6 +66,16 @@
       </div>
     </div>
     <div class="pane-body scroll" id="textScroll">
+      <div class="error-banner" id="errorBanner" hidden>
+        <div class="eb-head">
+          <strong id="errorTitle">处理失败</strong>
+          <button class="eb-close" id="closeErrBtn" title="关闭">×</button>
+        </div>
+        <pre class="eb-detail" id="errorDetail"></pre>
+        <div class="eb-actions">
+          <button class="btn" id="copyErrBtn">复制错误详情</button>
+        </div>
+      </div>
       <div class="empty-hint" id="emptyHint">
         <p>提取出的文字会出现在这里</p>
         <p class="muted">每个页面一个独立文本框，可直接修改；用鼠标或 Shift+方向键选择文字后，可剪切、复制、粘贴</p>
