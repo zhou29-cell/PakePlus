@@ -44,6 +44,11 @@ const el = {
   pasteBtn: document.getElementById('pasteBtn'),
   copyAllBtn: document.getElementById('copyAllBtn'),
   exportBtn: document.getElementById('exportBtn'),
+  errorBanner: document.getElementById('errorBanner'),
+  errorTitle: document.getElementById('errorTitle'),
+  errorDetail: document.getElementById('errorDetail'),
+  copyErrBtn: document.getElementById('copyErrBtn'),
+  closeErrBtn: document.getElementById('closeErrBtn'),
   toast: document.getElementById('toast')
 };
 
@@ -75,6 +80,40 @@ function setStatus(text) {
 function setProgress(ratio) {
   const p = Math.max(0, Math.min(1, ratio || 0));
   el.progressBar.style.width = (p * 100).toFixed(1) + '%';
+}
+
+/* 出错时把可排查的信息显示出来，方便定位不同系统上的问题 */
+function buildDiagnostics(stage, err) {
+  const lines = [];
+  lines.push('阶段：' + stage);
+  lines.push('错误：' + (err && err.name ? err.name + ': ' : '') + (err && err.message ? err.message : String(err)));
+  lines.push('PDF 引擎：' + (typeof pdfjsLib === 'undefined' ? '未加载' : ('已加载 ' + (pdfjsLib.version || ''))));
+  lines.push('文件：' + (state.fileName || ''));
+  lines.push('地址：' + location.href);
+  lines.push('浏览器：' + navigator.userAgent);
+  return lines.join('\n');
+}
+
+function showErrorBanner(stage, err) {
+  if (!el.errorBanner) return;
+  el.errorTitle.textContent = stage + ' 处理失败';
+  el.errorDetail.textContent = buildDiagnostics(stage, err);
+  el.errorBanner.hidden = false;
+}
+
+function hideErrorBanner() {
+  if (el.errorBanner) el.errorBanner.hidden = true;
+}
+
+if (el.closeErrBtn) {
+  el.closeErrBtn.addEventListener('click', hideErrorBanner);
+}
+
+if (el.copyErrBtn) {
+  el.copyErrBtn.addEventListener('click', async () => {
+    const ok = await writeClipboard(el.errorDetail.textContent);
+    toast(ok ? '错误详情已复制' : '复制失败，请手动选择文本复制');
+  });
 }
 
 function countChars(str) {
@@ -209,6 +248,7 @@ function resetDocument(fileName) {
   el.selInfo.textContent = '';
   el.totalInfo.textContent = '';
   el.docMeta.textContent = fileName || '';
+  hideErrorBanner();
   setProgress(0);
 }
 
@@ -379,13 +419,68 @@ function addPreviewImage(source, caption, pageNo) {
 
 /* ---------------- PDF 流程 ---------------- */
 
+let pdfEnginePromise = null;
+
+function loadScriptOnce(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('脚本加载失败：' + src));
+    document.head.appendChild(s);
+  });
+}
+
+/* 明确指定 worker 路径，避免部分系统上 worker 启动失败导致 PDF 无法解析；
+   若主引擎脚本本身无法执行（浏览器过旧），自动改用 legacy 兼容版。 */
+function ensurePdfEngine() {
+  if (pdfEnginePromise) return pdfEnginePromise;
+
+  pdfEnginePromise = (async () => {
+    if (typeof pdfjsLib === 'undefined') {
+      await loadScriptOnce(BASE_URL + 'vendor/legacy/pdf.min.js');
+      if (typeof pdfjsLib === 'undefined') {
+        throw new Error('PDF 解析引擎无法加载，当前浏览器版本可能过低');
+      }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = BASE_URL + 'vendor/legacy/pdf.worker.min.js';
+    } else {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = BASE_URL + 'vendor/pdf.worker.min.js';
+    }
+    return pdfjsLib;
+  })();
+
+  return pdfEnginePromise;
+}
+
+async function openPdfDocument(bytes) {
+  const lib = await ensurePdfEngine();
+  const params = { data: bytes, isEvalSupported: false };
+
+  try {
+    return await lib.getDocument(params).promise;
+  } catch (err) {
+    // 部分环境无法创建 Web Worker，退回主线程解析
+    let canRetry = false;
+    try {
+      if (lib.PDFWorker && lib.PDFWorker.isWorkerDisabled !== true) {
+        lib.PDFWorker.isWorkerDisabled = true;
+        canRetry = true;
+      }
+    } catch (e) {
+      canRetry = false;
+    }
+    if (!canRetry) throw err;
+    setStatus('PDF Worker 不可用，已切换为主线程解析…');
+    return await lib.getDocument(params).promise;
+  }
+}
+
 async function handlePdf(file) {
   resetDocument(file.name);
-  setStatus('正在解析 PDF…');
+  setStatus('正在加载 PDF 解析引擎…');
 
   const buffer = await file.arrayBuffer();
-  const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buffer), isEvalSupported: false });
-  const pdf = await loadingTask.promise;
+  const pdf = await openPdfDocument(new Uint8Array(buffer));
 
   state.totalPages = pdf.numPages;
   setStatus(`PDF 共 ${pdf.numPages} 页，开始提取…`);
@@ -409,7 +504,11 @@ async function handlePdf(file) {
 
     if (isDigital) {
       fillPage(page, cleanup(text));
-      await renderPdfPreview(pdfPage, i);
+      try {
+        await renderPdfPreview(pdfPage, i);
+      } catch (e) {
+        console.warn('预览渲染失败', e);
+      }
       state.donePages = i;
       setProgress(i / pdf.numPages);
       setStatus(`已提取第 ${i} / ${pdf.numPages} 页（文字层）`);
@@ -422,7 +521,19 @@ async function handlePdf(file) {
     page.tag.className = 'tag doing';
     setStatus(`第 ${i} / ${pdf.numPages} 页为扫描页，正在渲染并识别…`);
 
-    const render = await renderPdfCanvas(pdfPage, 1800);
+    let render;
+    try {
+      render = await renderPdfCanvas(pdfPage, 1800);
+    } catch (e) {
+      console.warn('页面渲染失败', e);
+      page.tag.textContent = '渲染失败';
+      page.tag.className = 'tag ocr';
+      page.stat.textContent = '本页无法渲染';
+      state.donePages = i;
+      setProgress(i / pdf.numPages);
+      continue;
+    }
+
     addPreviewImage(render.preview, `第 ${i} 页`, i);
     const blob = await canvasToBlob(render.ocrCanvas);
     render.ocrCanvas.width = render.ocrCanvas.height = 0;
@@ -544,7 +655,8 @@ async function openFile(file) {
   } catch (err) {
     console.error(err);
     setStatus('处理失败：' + (err && err.message ? err.message : err));
-    toast('处理失败，请换一个文件试试');
+    showErrorBanner(isPdf ? 'PDF' : '图片', err);
+    toast('处理失败，详情见右侧提示');
   } finally {
     state.busy = false;
     el.openBtn.disabled = false;
