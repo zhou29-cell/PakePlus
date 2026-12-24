@@ -316,6 +316,53 @@ body {
 .page-editor:focus { background: #fffefb; }
 .page-editor.loading { color: var(--muted); }
 
+/* ---------- 错误提示 ---------- */
+.error-banner {
+  margin: 12px 14px;
+  padding: 12px 14px;
+  border: 1px solid #f0c8c8;
+  background: #fdf3f3;
+  border-radius: 8px;
+}
+
+.error-banner[hidden] { display: none; }
+
+.eb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #b32b2b;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.eb-close {
+  border: none;
+  background: transparent;
+  color: #b32b2b;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.eb-detail {
+  margin: 0 0 10px;
+  padding: 10px;
+  max-height: 200px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #f0d4d4;
+  border-radius: 6px;
+  color: #6b3030;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.eb-actions { display: flex; gap: 8px; }
+
 /* ---------- 状态栏 ---------- */
 .statusbar {
   flex: 0 0 auto;
